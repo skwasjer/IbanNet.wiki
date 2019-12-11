@@ -1,5 +1,3 @@
-# Validating an IBAN
-
 Use the `IbanValidator` for full control over the validation. 
 
 The benefit of using the validator is that it implements the `IIbanValidator` interface and can thus be easily mocked. Additionally, the `ValidationResult` provides extra context, like the matched country (if any).

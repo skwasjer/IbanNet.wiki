@@ -1,10 +1,10 @@
-# Iban type equality
+## Comparing `Iban` instances for equality
 
-Iban values can be compared with eachother using `==`, `!=` or `Equals`.
+`Iban` instances can be compared with eachother using `==`, `!=` or `Equals`.
 
 Whitespace is ignored when comparing two `Iban` values.
 
-## Example
+### Example
 
 ```csharp
 Iban iban1 = Iban.Parse("NL91 ABNA 0417 1643 00");

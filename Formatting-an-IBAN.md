@@ -1,5 +1,3 @@
-# Formatting an IBAN
-
 To convert an `Iban` type to a string, call the `ToString(string format)` method with either of 2 formats:
 
 - `IbanNet.Iban.Formats.Flat` (default)

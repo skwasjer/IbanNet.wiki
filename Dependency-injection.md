@@ -1,5 +1,3 @@
-# Dependency injection
-
 Register the `IbanValidator` as the implementation of service type `IIbanValidator` using your favorite DI provider.
 
 ## Registration examples

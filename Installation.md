@@ -1,5 +1,3 @@
-# Installation
-
 Install IbanNet via the Nuget package manager or `dotnet` cli.
 
 ```powershell

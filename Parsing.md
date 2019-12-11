@@ -1,6 +1,4 @@
-# Parsing an IBAN
-
-The simplest way to use this library is to use the static `Iban.Parse` method:
+An IBAN can be parsed into an `Iban` type use the static `Iban.Parse` and `Iban.TryParse` methods:
 
 ```csharp
 Iban iban = Iban.Parse("NL91ABNA0417164300");
