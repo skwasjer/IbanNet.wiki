@@ -1,5 +1,3 @@
-# IbanNet.FluentValidation
-
 The `IbanNet.FluentValidation` package provides [FluentValidation](https://fluentvalidation.net/) support to validate IBAN user input.
 
 ## Given the following example model
