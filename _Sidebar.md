@@ -3,12 +3,13 @@
   * [Home](./Home)
   * [Installation](./Installation)
   * [Validating an IBAN](./Validating-an-IBAN)
+  * [Dependency injection](./Dependency-injection)
   * Iban type
     * [Parsing](./Parsing)
     * [Formatting an IBAN](./Formatting-an-IBAN)
     * [Equality](./Equality)
     * [Type conversion](./Type-conversion)
-  * [Dependency injection](./Dependency-injection)
+    * [Static validator](./Static-validator)
   * [DataAnnotions](./IbanNet.DataAnnotations)
   * [FluentValidation](./IbanNet.FluentValidation)
 
