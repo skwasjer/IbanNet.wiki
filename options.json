@@ -1,0 +1,28 @@
+{
+  "menu": {
+    "item": "{{#levelRepeat}}  {{/levelRepeat}}* [{{{title}}}]({{{link}}})\n",
+    "category": "{{#levelRepeat}}  {{/levelRepeat}}* {{#link}}[{{{title}}}]({{{link}}}){{/link}}{{^link}}{{{title}}}{{/link}}\n{{{subitems}}}",
+    "category-1": "[![IbanNet](https://raw.githubusercontent.com/skwasjer/IbanNet/master/IbanNet64.png \"IbanNet\")](https://github.com/skwasjer/IbanNet)\n\n{{{subitems}}}\n"
+  },
+  "rules": {
+    "exclude": [
+      "Home.md"
+    ],
+    "order": [
+      "Installation.md",
+      "Validating-an-IBAN.md",
+      "Iban-type~Parsing.md",
+      "Iban-type~Formatting-an-IBAN.md",
+      "Iban-type~Equality.md",
+      "Dependency-injection.md",
+      "DataAnnotions~By-property.md",
+      "DataAnnotions~By-parameter.md",
+      "FluentValidation~Define-rule.md"
+    ]
+  },
+  "separator": "~",
+  "linkTemplate": "./%s",
+  "menuFile": "_Sidebar.md",
+  "multilang": false,
+  "menuOnly": true
+}

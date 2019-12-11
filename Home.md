@@ -1,1 +1,21 @@
-Welcome to the IbanNet wiki!
+# Welcome to the IbanNet wiki!
+
+IbanNet is a .NET library providing functionality to validate and parse an [International Bank Account Number](https://en.wikipedia.org/wiki/International_Bank_Account_Number) also known as IBAN.
+
+## Example with validator
+
+```csharp
+IIbanValidator validator = new IbanValidator();
+ValidationResult validationResult = validator.Validate("NL91ABNA041716430");
+if (validationResult.IsValid)
+{
+    // ..
+}
+```
+
+## Example with `Iban` type
+
+```csharp
+Iban iban;
+bool success = Iban.TryParse("NL91 ABNA 0417 1643 00", out iban);
+```
