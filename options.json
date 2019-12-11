@@ -5,9 +5,6 @@
     "category-1": "[![IbanNet](https://raw.githubusercontent.com/skwasjer/IbanNet/master/IbanNet64.png \"IbanNet\")](https://github.com/skwasjer/IbanNet)\n\n{{{subitems}}}\n"
   },
   "rules": {
-    "exclude": [
-      "Home.md"
-    ],
     "order": [
       "Installation.md",
       "Validating-an-IBAN.md",
