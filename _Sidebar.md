@@ -10,7 +10,7 @@
     * [Equality](./Equality)
     * [Type conversion](./Type-conversion)
     * [Static validator](./Static-validator)
-  * [DataAnnotions](./IbanNet.DataAnnotations)
+  * [DataAnnotations](./IbanNet.DataAnnotations)
   * [FluentValidation](./IbanNet.FluentValidation)
 
 
