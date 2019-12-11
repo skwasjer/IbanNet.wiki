@@ -57,26 +57,7 @@ public class MyController : Controller
 
 ## Dependency injection
 
-The `System.ComponentModel.DataAnnotations.ValidationContext` provides an `IServiceProvider` for resolving dependencies. IbanNet uses this to resolve an `IIbanValidator`. If no instance of `IIbanValidator` is resolved from the DI container, the static `Iban.IbanValidator` property is used instead.
-
-## FAQ
-
-### How about directly using the Iban type?
-
-Because the [`Iban`](../../README.md) type itself has `TypeConverter` support, it can also be directly used in an input model, negating the need for this library.
-
-#### Example
-
-```csharp
-public class InputModel
-{
-   public Iban BackAccountNumber { get; set; }
-}
-```
-
-> See [IbanTypeConverter](../IbanNet/TypeConverters/IbanTypeConverter.cs). The converter will be called during model binding allowing proper deserialization.
-
-However in this situation - when a validation error occurs - instead of gracefully populating the `ModelStateDictionary`, an exception is thrown during model binding. Whether or not that is acceptable depends on the project/team.
+The `System.ComponentModel.DataAnnotations.ValidationContext` provides an `IServiceProvider` for resolving dependencies. IbanNet uses this to resolve an `IIbanValidator` which is then used to validate the user input. If no instance of `IIbanValidator` is resolved from the DI container, the static `Iban.IbanValidator` property is used instead.
 
 ## Additional info
 

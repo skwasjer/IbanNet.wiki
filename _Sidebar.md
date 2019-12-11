@@ -7,6 +7,7 @@
     * [Parsing](./Parsing)
     * [Formatting an IBAN](./Formatting-an-IBAN)
     * [Equality](./Equality)
+    * [Type conversion](./Type-conversion)
   * [Dependency injection](./Dependency-injection)
   * [DataAnnotions](./IbanNet.DataAnnotations)
   * [FluentValidation](./IbanNet.FluentValidation)
