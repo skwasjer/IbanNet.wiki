@@ -1,6 +1,4 @@
-## Comparing `Iban` instances for equality
-
-`Iban` instances can be compared with eachother using `==`, `!=` or `Equals`.
+`Iban` instances can be compared for equality using `==`, `!=` or `Equals`.
 
 ### Example
 
