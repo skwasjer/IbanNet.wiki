@@ -1,7 +1,7 @@
 The `Iban` type has `TypeConverter` support, allowing it the be converted to and from `string`. 
 
-- Converting from string to `Iban` validation occurs automatically.
-- Converting from `Iban` to string formats the value using the '[flat](Formatting-an-IBAN)' format.
+- When converting from string to `Iban`, validation occurs automatically.
+- When converting from `Iban` to string the value is formatted using the '[flat](Formatting-an-IBAN)' format.
 
 ## Converting to and from JSON
 
