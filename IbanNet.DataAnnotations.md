@@ -55,6 +55,8 @@ public class MyController : Controller
 }
 ```
 
+> Note that model validation by parameter is not supported by every version of ASP.NET Core. If you experience problems, use a complex model and a property instead (see above).
+
 ## Dependency injection
 
 The `System.ComponentModel.DataAnnotations.ValidationContext` provides an `IServiceProvider` for resolving dependencies. IbanNet uses this to resolve an `IIbanValidator` which is then used to validate the user input. If no instance of `IIbanValidator` is resolved from the DI container, the static `Iban.IbanValidator` property is used instead.
