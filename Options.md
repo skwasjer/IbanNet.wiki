@@ -10,7 +10,7 @@ TODO
 
 ## Strict vs loose validation
 
-IbanNet by default validates every IBAN using strict validation rules. You can choose to use loose validation mode, which is a little less strict (the structure of an IBAN is not validated, allowing false positives) but also around 20% faster.
+IbanNet by default validates every IBAN using strict validation rules. You can choose to use loose validation mode, which then ignores the structure of an IBAN, but does still check for check digits. Potentially this could lead to false positives but on the flip side is around 20% faster.
 
 To enable loose mode, configure the validator:
 
@@ -21,7 +21,7 @@ var validator = new IbanValidator(new IbanValidatorOptions
 });
 ```
 
-There are some legitimate use cases where loose validation is acceptable, for instance within internal service domain boundaries, where the assumption can be safely made that an IBAN has already been strictly validated in prior workflows/processes.
+There are some legitimate use cases where loose validation is acceptable, for instance within internal service domain boundaries, where the assumption can be safely made that an IBAN has already been strictly validated in prior workflows/processes (for example through user input).
 
 ## Custom post-validation rules
 
