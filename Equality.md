@@ -11,4 +11,4 @@ Debug.WriteLine(iban1 == iban2); // True
 Debug.WriteLine(iban1 == iban3); // False
 ```
 
-> An IBAN value does not need to be sanitized for whitespace, the parser ignores whitespace for you.
+> An IBAN value does not need to be sanitized for whitespace, as the parser ignores whitespace.
