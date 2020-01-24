@@ -6,7 +6,8 @@ To convert an `Iban` type to a string, call the `ToString(string format)` method
 ## Example
 
 ```csharp
-Iban iban = Iban.Parse("NL91 ABNA 0417 1643 00");
+IbanParser parser = new IbanParser(new IbanValidator());
+Iban iban = parser.Parse("NL91 ABNA 0417 1643 00");
 Debug.WriteLine(iban);                                    // NL91ABNA0417164300
 Debug.WriteLine(iban.ToString(Iban.Formats.Flat));        // NL91ABNA0417164300
 Debug.WriteLine(iban.ToString(Iban.Formats.Partitioned)); // NL91 ABNA 0417 1643 00
