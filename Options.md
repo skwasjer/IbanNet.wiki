@@ -51,7 +51,8 @@ Use cases could be to verify banks, branch codes, etc. or for example to reject 
 ```csharp
 class CountryNotAcceptedRule : ErrorResult
 {
-    public CountryNotAcceptedRule(string countryCode) : base($"Bank account numbers from country '{countryCode}' not accepted.")
+    public CountryNotAcceptedRule(string countryCode)
+        : base($"Bank account numbers from country '{countryCode}' not accepted.")
     {
     }
 }
