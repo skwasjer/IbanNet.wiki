@@ -44,4 +44,52 @@ There are some legitimate use cases where loose validation is acceptable, for in
 
 ## Custom post-validation rules
 
-TODO
+To apply additional validation logic, implement `IIbanValidationRule` and a custom error result. Custom rules will always be executed 'after' built-in validation has succeeded, so in that respect you can be sure the IBAN is valid when the rule executes. What extra logic is applied is up to you.
+
+Use cases could be to verify banks, branch codes, etc. or for example to reject certain countries:
+
+```csharp
+class CountryNotAcceptedRule : ErrorResult
+{
+    public CountryNotAcceptedRule(string countryCode) : base($"Bank account numbers from country '{countryCode}' not accepted.")
+    {
+    }
+}
+
+class RejectCountryRule : IIbanValidationRule
+{
+    private readonly ISet<string> _rejectedCountryCodes;
+
+    public RejectCountryRule(IEnumerable<string> rejectedCountryCodes)
+    {
+        _rejectedCountryCodes = new HashSet<string>(rejectedCountryCodes);
+    }
+
+    public ValidationRuleResult Validate(ValidationRuleContext context)
+    {
+        if (_rejectedCountryCodes.Contains(context.Country.TwoLetterISORegionName))
+        {
+            // Return custom error if not valid.
+            return new CountryNotAcceptedRule(context.Country.TwoLetterISORegionName);
+        }
+
+        // Success.
+        return ValidationRuleResult.Success;
+    }
+}
+```
+
+Register the rule through the options:
+
+```csharp
+var validator = new IbanValidator(new IbanValidatorOptions
+{
+    Rules =
+    {
+        // Reject IBAN's from NL and GB.
+        new CountryNotAcceptedRule(new [] { "NL", "GB" })
+    }
+});
+```
+
+> Note: you can also implement these types of extra validation through FluentValidation or DataAnnotations, but this is up to you.
