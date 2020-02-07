@@ -31,8 +31,12 @@ public class InputModelValidator : AbstractValidator<InputModel>
 
 ### .NET Core example
 
+- Register [IbanNet](Dependency-injection)
+- Register validator
+- Register FluentValidation
+
 ```csharp
-services.AddSingleton<IIbanValidator, IbanValidator>();
+services.AddIbanNet();
 services.AddTransient<IValidator<InputModel>, InputModelValidator>()
 services.AddFluentValidation();
 ```
