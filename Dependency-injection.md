@@ -28,6 +28,6 @@ kernel
 
 ## Thread safety / singleton
 
-The `IbanValidator` is thread safe and it is thus recommended to use it as a singleton for best performance.
+The `IbanValidator` is thread safe and it is thus recommended to use it as a singleton for best performance, due to some overhead (loading registry and validation rules).
 
 If your use case however requires different instances of the validator using different options, register it so accordingly using a different lifetime as required (f.ex. scoped, thread scope, etc).
