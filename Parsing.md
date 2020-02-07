@@ -1,7 +1,7 @@
 An IBAN can be parsed into an `Iban` type use an `IbanParser`:
 
 ```csharp
-IbanParser parser = new IbanParser(new IbanValidator()); // Preferably resolve from IoC container
+IbanParser parser = new IbanParser(new IbanValidator());
 Iban iban = parser.Parse("NL91ABNA0417164300");
 ```
 
@@ -13,3 +13,7 @@ To parse an IBAN without throwing an exception use `TryParse`.
 IbanParser parser = new IbanParser(new IbanValidator());
 bool success = parser.TryParse("NL91ABNA0417164300", out Iban iban);
 ```
+
+## Dependency Injection
+
+An `IIbanParser` is registered and can be resolved from an IoC container when using the provided [DI registration extensions](Dependency-injection).
