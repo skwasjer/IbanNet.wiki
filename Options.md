@@ -6,7 +6,26 @@ The default options are fine for most use cases. IbanNet however does have a lim
 
 ## Registry
 
-TODO
+IbanNet is using the [Swift registry](https://www.swift.com/standards/data-standards/iban) in strict validation mode to ensure validation is according to the ISO 13616 standard. Swift is the official registration authority for national IBAN formats.
+
+You can choose to implement a different provider by implementing `IIbanRegistryProvider` and `IStructureValidationFactory` and provide `IbanCountry` definitions based on different patterns.
+
+Configure the new provider through the options:
+
+```csharp
+var validator = new IbanValidator(new IbanValidatorOptions
+{
+    Registry = new IbanRegistry
+    {
+        Providers =
+        {
+            new MyCustomProvider()
+        }
+    }
+});
+```
+
+> More providers may be added in the future to IbanNet, f.ex. for unofficial, or pending IBAN formats. But this is still TBD.
 
 ## Strict vs loose validation
 
