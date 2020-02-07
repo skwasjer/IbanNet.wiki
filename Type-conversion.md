@@ -17,7 +17,7 @@ Iban bankAccountNumber2 = JsonConvert.DeserializeObject<Iban>(json);
 Debug.WriteLine(bankAccountNumber1 == bankAccountNumber2); // True
 ```
 
-> System.Text.Json does not have type converter support and requires a [custom converter](https://docs.microsoft.com/en-us/dotnet/api/system.text.json.serialization.jsonconverter-1).
+> System.Text.Json does not have type converter support and requires that a [custom converter](https://docs.microsoft.com/en-us/dotnet/api/system.text.json.serialization.jsonconverter-1) is implemented. IbanNet does not provide one out of the box.
 
 ## AutoMapper
 
