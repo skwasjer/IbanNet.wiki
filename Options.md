@@ -6,7 +6,7 @@ The default options are fine for most use cases. IbanNet however does have a lim
 
 ## Registry
 
-IbanNet is using the [Swift registry](https://www.swift.com/standards/data-standards/iban) in strict validation mode to ensure validation is according to the ISO 13616 standard. Swift is the official registration authority for national IBAN formats.
+IbanNet is using the [Swift registry](https://www.swift.com/standards/data-standards/iban) in strict validation mode to ensure validation is done according to the ISO 13616 standard. Swift is the official registration authority for national IBAN formats.
 
 You can choose to implement a different provider by implementing `IIbanRegistryProvider` and `IStructureValidationFactory` and provide `IbanCountry` definitions based on different patterns.
 
