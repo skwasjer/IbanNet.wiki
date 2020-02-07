@@ -1,7 +1,7 @@
 An IBAN can be parsed into an `Iban` type use an `IbanParser`:
 
 ```csharp
-IbanParser parser = new IbanParser(new IbanValidator());
+IbanParser parser = new IbanParser(new IbanValidator()); // Preferably resolve from IoC container
 Iban iban = parser.Parse("NL91ABNA0417164300");
 ```
 
