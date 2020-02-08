@@ -1,4 +1,4 @@
-The `Iban` type has `TypeConverter` support, allowing it the be converted to and from `string`. 
+The `Iban` type has limited `TypeConverter` support, allowing it the be converted to and from `string`. 
 
 - When converting from string to `Iban`, validation occurs automatically.
 - When converting from `Iban` to string the value is formatted using the '[flat](Formatting-an-IBAN)' format.
