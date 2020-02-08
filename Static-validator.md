@@ -1,1 +1,0 @@
-In previous versions of IbanNet, the static validator instance `Iban.Validator` was used in several places by IbanNet. Since v4 its only use case is for type conversion, to be used as fallback validator when no validator instance can be resolved from an IoC container. It will have a default validator instance, but you can also set it to a custom configured validator instance.
