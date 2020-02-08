@@ -13,7 +13,3 @@ To parse an IBAN without throwing an exception use `TryParse`.
 IIbanParser parser = new IbanParser(new IbanValidator());
 bool success = parser.TryParse("NL91ABNA0417164300", out Iban iban);
 ```
-
-## Dependency Injection
-
-An `IIbanParser` is registered and can be resolved from an IoC container by using [DI registration extensions](Dependency-injection).
