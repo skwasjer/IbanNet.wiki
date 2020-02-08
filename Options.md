@@ -36,7 +36,7 @@ To enable loose mode, configure the validator:
 ```csharp
 var validator = new IbanValidator(new IbanValidatorOptions
 {
-    ValidationMethod = new LooseValidation()
+    ValidationMethod = ValidationMethod.Loose
 });
 ```
 
