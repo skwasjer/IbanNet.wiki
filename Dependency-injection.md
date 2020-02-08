@@ -4,30 +4,16 @@ Register the `IbanValidator` as the implementation of service type `IIbanValidat
 
 ### Microsoft.Extensions.DependencyInjection
 
+Use the package [`IbanNet.DependencyInjection.ServiceProvider`](https://github.com/skwasjer/IbanNet.DependencyInjection/blob/master/src/IbanNet.DependencyInjection.ServiceProvider/README.md).
+
 ```csharp
-services.AddSingleton<IIbanValidator, IbanValidator>();
+services.AddIbanNet();
 ```
 
 ### Autofac
 
-```csharp
-builder
-    .RegisterType<IbanValidator>()
-    .As<IIbanValidator>()
-    .SingleInstance();
-```
-
-### NInject
+Use the package [`IbanNet.DependencyInjection.Autofac`](https://github.com/skwasjer/IbanNet.DependencyInjection/blob/master/src/IbanNet.DependencyInjection.Autofac/README.md).
 
 ```csharp
-kernel
-    .Bind<IIbanValidator>()
-    .To<IbanValidator>()
-    .InSingletonScope();
+container.RegisterIbanNet();
 ```
-
-## Thread safety / singleton
-
-The `IbanValidator` is thread safe and it is thus recommended to use it as a singleton for best performance, due to some overhead (initializing the registry and validation rules).
-
-If your use case however requires different instances of the validator using different options, register it so accordingly using a different lifetime as required (f.ex. scoped, thread scope, etc).
