@@ -29,11 +29,11 @@ public class InputModelValidator : AbstractValidator<InputModel>
 
 ## Register the validator
 
-Make sure to:
+Make sure to register:
 
-- register [IbanNet](Dependency-injection)
-- register the validator
-- register FluentValidation
+- [IbanNet](Dependency-injection)
+- the validator
+- FluentValidation
 
 ### .NET Core example
 
