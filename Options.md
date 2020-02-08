@@ -93,4 +93,4 @@ var validator = new IbanValidator(new IbanValidatorOptions
 });
 ```
 
-> Note: you can also implement these types of extra validation through FluentValidation or DataAnnotations, but this is up to you.
+> Note: you can also implement these types of extra validation through FluentValidation or DataAnnotations, but this is up to you. If you do not want to impose a specific dependency on any of these validation frameworks, implementing a custom rule is a good example.
