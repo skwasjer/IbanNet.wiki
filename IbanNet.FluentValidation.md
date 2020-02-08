@@ -29,11 +29,13 @@ public class InputModelValidator : AbstractValidator<InputModel>
 
 ## Register the validator
 
-### .NET Core example
+Make sure to:
 
-- Register [IbanNet](Dependency-injection)
-- Register validator
-- Register FluentValidation
+- register [IbanNet](Dependency-injection)
+- register the validator
+- register FluentValidation
+
+### .NET Core example
 
 ```csharp
 services.AddIbanNet();
