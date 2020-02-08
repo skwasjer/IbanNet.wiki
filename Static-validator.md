@@ -1,13 +1,1 @@
-It is important to understand that the `Iban` type by default uses a validator instance from its own static singleton property `Iban.Validator` and not from a DI container.
-
-Thus, when parsing IBAN' with `Iban.Parse()` or `Iban.TryParse()` it is recommended to set it to the same instance as registered in the DI container.
-
-```csharp
-serviceCollection.AddSingleton<IIbanValidator>(Iban.Validator);
-```
-
-Or instead resolve it from the container:
-
-```csharp
-Iban.Validator = serviceProvider.GetRequiredService<IIbanValidator>();
-```
+In previous versions of IbanNet, the static validator instance `Iban.Validator` was used in several places by IbanNet. Since v4 its only use case is for type conversion, to be used as fallback validator when no validator instance can be resolved from an IoC container. It will have a default validator instance, but you can also set it to a custom configured validator instance.
