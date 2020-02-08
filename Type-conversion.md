@@ -8,7 +8,7 @@ The `Iban` type has limited `TypeConverter` support, allowing it the be converte
 JSON.NET has type converter support:
 
 ```csharp
-IbanParser parser = new IbanParser(new IbanValidator());
+IIbanParser parser = new IbanParser(new IbanValidator());
 
 Iban bankAccountNumber1 = parser.Parse("NL91 ABNA 0417 1643 00");
 var json = JsonConvert.SerializeObject(bankAccountNumber1); // \"NL91ABNA0417164300\"
