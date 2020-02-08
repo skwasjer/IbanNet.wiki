@@ -2,16 +2,42 @@ The following IoC integration packages are available:
 
 ### Microsoft.Extensions.DependencyInjection
 
-[`IbanNet.DependencyInjection.ServiceProvider`](https://github.com/skwasjer/IbanNet.DependencyInjection/blob/master/src/IbanNet.DependencyInjection.ServiceProvider/README.md)
+Install package [`IbanNet.DependencyInjection.ServiceProvider`](https://github.com/skwasjer/IbanNet.DependencyInjection/blob/master/src/IbanNet.DependencyInjection.ServiceProvider/README.md)
+
+Add IbanNet services:
 
 ```csharp
 services.AddIbanNet();
 ```
 
+Or add IbanNet services with configuration:
+
+```csharp
+services
+    .AddIbanNet(opts => opts
+        .UseStrictValidation()
+        .UseRegistryProvider(new SwiftRegistryProvider())
+        .WithRule<MyCustomRule>()
+    );
+```
+
 ### Autofac
 
-[`IbanNet.DependencyInjection.Autofac`](https://github.com/skwasjer/IbanNet.DependencyInjection/blob/master/src/IbanNet.DependencyInjection.Autofac/README.md)
+Install package [`IbanNet.DependencyInjection.Autofac`](https://github.com/skwasjer/IbanNet.DependencyInjection/blob/master/src/IbanNet.DependencyInjection.Autofac/README.md)
+
+Register IbanNet services:
 
 ```csharp
 container.RegisterIbanNet();
+```
+
+Or register IbanNet services with configuration:
+
+```csharp
+container
+    .RegisterIbanNet(opts => opts
+        .UseStrictValidation()
+        .UseRegistryProvider(new SwiftRegistryProvider())
+        .WithRule<MyCustomRule>()
+    );
 ```
