@@ -1,4 +1,4 @@
-The following IoC packages are available:
+The following IoC integration packages are available:
 
 ### Microsoft.Extensions.DependencyInjection
 
