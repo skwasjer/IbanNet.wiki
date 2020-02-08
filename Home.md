@@ -13,9 +13,10 @@ if (validationResult.IsValid)
 }
 ```
 
-## Example with `Iban` type
+## Example parsing `Iban` type
 
 ```csharp
 Iban iban;
-bool success = Iban.TryParse("NL91 ABNA 0417 1643 00", out iban);
+IIbanParser parser = new IbanParser(new IbanValidator());
+bool success = parser.TryParse("NL91 ABNA 0417 1643 00", out iban);
 ```
