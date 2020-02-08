@@ -16,4 +16,4 @@ bool success = parser.TryParse("NL91ABNA0417164300", out Iban iban);
 
 ## Dependency Injection
 
-An `IIbanParser` is registered and can be resolved from an IoC container when using the provided [DI registration extensions](Dependency-injection).
+An `IIbanParser` is registered and can be resolved from an IoC container by using [DI registration extensions](Dependency-injection).
