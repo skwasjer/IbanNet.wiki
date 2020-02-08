@@ -25,12 +25,15 @@ else
 
 When an IBAN is invalid, the error is reported in the `ValidationResult.Error` property. Below a list of possible built-in errors:
 
+- `ErrorResult` (base type)
 - `IllegalCharactersResult`
 - `IllegalCountryCodeCharactersResult`
 - `InvalidCheckDigitsResult`
 - `InvalidLengthResult`
 - `InvalidStructureResult`
 - `UnknownCountryCodeResult`
+
+> Custom rules may return other result types.
 
 ### Example
 
