@@ -6,7 +6,7 @@ IbanNet is a .NET library providing functionality to validate and parse an [Inte
 
 ```csharp
 IIbanValidator validator = new IbanValidator();
-ValidationResult validationResult = validator.Validate("NL91ABNA041716430");
+ValidationResult validationResult = validator.Validate("NL91 ABNA 0417 1643 00");
 if (validationResult.IsValid)
 {
     // ..
