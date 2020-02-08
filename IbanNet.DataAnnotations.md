@@ -61,7 +61,7 @@ public class MyController : Controller
 
 - [Register IbanNet](Dependency-injection)
 
-The `System.ComponentModel.DataAnnotations.ValidationContext` provides an `IServiceProvider` for resolving dependencies. IbanNet uses this to resolve an `IIbanValidator` which is then used to validate the user input. If no instance of `IIbanValidator` is resolved from the IoC container an exception is thrown.
+The `System.ComponentModel.DataAnnotations.ValidationContext` provides an `IServiceProvider` for resolving dependencies. IbanNet uses this to resolve an `IIbanValidator` which is then used to validate the user input. If no instance of `IIbanValidator` can be resolved from the IoC container an exception is thrown.
 
 ## Additional info
 
