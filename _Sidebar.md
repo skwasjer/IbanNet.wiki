@@ -10,7 +10,6 @@
     * [Formatting an IBAN](./Formatting-an-IBAN)
     * [Equality](./Equality)
     * [Type conversion](./Type-conversion)
-    * [Static validator](./Static-validator)
   * [DataAnnotations](./IbanNet.DataAnnotations)
   * [FluentValidation](./IbanNet.FluentValidation)
 
