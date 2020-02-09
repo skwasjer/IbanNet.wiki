@@ -5,9 +5,9 @@ IIbanParser parser = new IbanParser(new IbanValidator());
 Iban iban = parser.Parse("NL91ABNA0417164300");
 ```
 
-When parsing fails, an `IbanFormatException` is thrown, which contains an `Error` property which indicates the type of error that occurred.
+When parsing fails, an `IbanFormatException` is thrown. Use the `Error` property to check what type of error occurred.
 
-To parse an IBAN without throwing an exception use `TryParse`.
+Alternatively to parse an IBAN without throwing an exception, use `TryParse`.
 
 ```csharp
 IIbanParser parser = new IbanParser(new IbanValidator());
