@@ -1,4 +1,4 @@
-An IBAN can be parsed into an `Iban` type use an `IbanParser`:
+An IBAN can be parsed into an `Iban` type using the `IbanParser` class:
 
 ```csharp
 IIbanParser parser = new IbanParser(new IbanValidator());
