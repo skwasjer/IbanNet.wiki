@@ -10,5 +10,3 @@ Iban iban3 = parser.Parse("BE68 5390 0754 7034");
 Debug.WriteLine(iban1 == iban2); // True
 Debug.WriteLine(iban1 == iban3); // False
 ```
-
-> An IBAN value does not need to be sanitized for whitespace, as the parser ignores whitespace.
