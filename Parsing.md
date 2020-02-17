@@ -14,4 +14,4 @@ IIbanParser parser = new IbanParser(new IbanValidator());
 bool success = parser.TryParse("NL91ABNA0417164300", out Iban iban);
 ```
 
-> An IBAN value does not need to be sanitized for whitespace, as the parser ignores whitespace.
+> Note: an IBAN value does not need to be sanitized for whitespace, as the parser ignores whitespace.
