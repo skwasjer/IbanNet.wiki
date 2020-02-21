@@ -1,0 +1,1 @@
+IbanNet does not validate check digits of the Basic Bank Account Number (BBAN) section of an IBAN. There is an experimental extension package available in a separate GitHub repository: [IbanNet.Extensions.Bban](https://github.com/skwasjer/IbanNet.Extensions.Bban)
