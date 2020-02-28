@@ -57,6 +57,10 @@ public class MyController : Controller
 
 > Note that model validation by parameter is not supported by every version of ASP.NET Core. If you experience problems, use a complex model and a property instead (see above).
 
+## Not required
+
+The `IbanAttribute` does not require a property to be set, and as such a `null` value will be validated successfully. An empty string property however IS considered invalid. To disallow `null` values add the `RequiredAttribute`.
+
 ## Dependency injection
 
 - [Register IbanNet](Dependency-injection)
