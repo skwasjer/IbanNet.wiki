@@ -46,7 +46,7 @@ public class MyWebApiController : ApiController
 public class MyController : Controller
 {
     [HttpPost]
-    public ActionResult Save([Iban] string bankAccountNumber)
+    public ActionResult Save([Required][Iban] string bankAccountNumber)
     {
         if (ModelState.IsValid)
         {
