@@ -35,6 +35,10 @@ Make sure to register:
 - the validator
 - FluentValidation
 
+## Not required
+
+The `.Iban()` validator extension method does not require a property to be set, and as such a `null` value will be validated successfully. An empty string property however IS considered invalid. To disallow `null` values chain with the built-in FluentValidation `.NotNull()` extension.
+
 ### .NET Core example
 
 ```csharp
