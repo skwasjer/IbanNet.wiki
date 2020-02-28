@@ -8,6 +8,7 @@ The `IbanNet.DataAnnotations` package provides support to validate IBAN user inp
 public class InputModel
 {
     [Iban]
+    [Required]
     public string BackAccountNumber { get; set; }
 }
 
