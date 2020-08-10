@@ -14,4 +14,4 @@ Iban iban = parser.Parse("NL91 ABNA 0417 1643 00");
 Debug.WriteLine(iban.ToString(IbanFormat.Obfuscated));  // XXXXXXXXXXXXXXXX4300
 ```
 
-By convention, it is recommended to use the flat format when persisting an IBAN in a database, file or otherwise.
+By convention, it is recommended to use the `Electronic` format when persisting an IBAN in a database, file or otherwise.
