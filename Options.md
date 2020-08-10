@@ -88,7 +88,7 @@ var validator = new IbanValidator(new IbanValidatorOptions
     Rules =
     {
         // Reject IBAN's from NL and GB.
-        new CountryNotAcceptedRule(new [] { "NL", "GB" })
+        new RejectCountryRule(new [] { "NL", "GB" })
     }
 });
 ```
