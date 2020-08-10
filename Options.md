@@ -49,7 +49,7 @@ To apply additional validation logic, implement `IIbanValidationRule` and a cust
 Use cases could be to verify banks, branch codes, etc. or for example to reject certain countries:
 
 ```csharp
-class CountryNotAcceptedRule : ErrorResult
+class CountryNotAcceptedError : ErrorResult
 {
     public CountryNotAcceptedRule(string countryCode)
         : base($"Bank account numbers from country '{countryCode}' not accepted.")
@@ -71,7 +71,7 @@ class RejectCountryRule : IIbanValidationRule
         if (_rejectedCountryCodes.Contains(context.Country.TwoLetterISORegionName))
         {
             // Return custom error if not valid.
-            return new CountryNotAcceptedRule(context.Country.TwoLetterISORegionName);
+            return new CountryNotAcceptedError(context.Country.TwoLetterISORegionName);
         }
 
         // Success.
