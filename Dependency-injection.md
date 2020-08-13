@@ -41,3 +41,10 @@ container
         .WithRule<MyCustomRule>()
     );
 ```
+
+## Available services
+
+Both integrations provide the following services:
+
+- `IIbanValidator`
+- `IIbanParser`
