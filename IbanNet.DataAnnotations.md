@@ -60,7 +60,7 @@ public class MyController : Controller
 
 ## Not required
 
-The `IbanAttribute` does not require a property to be set, and as such a `null` value will be validated successfully. An empty string property however IS considered invalid. To disallow `null` values add the `RequiredAttribute`.
+The `IbanAttribute` does not require a property to be set, and as such a `null` value will be validated successfully. An empty string property however IS considered invalid. To disallow `null` values add the [`RequiredAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.requiredattribute).
 
 ## Dependency injection
 
