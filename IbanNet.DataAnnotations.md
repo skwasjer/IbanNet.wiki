@@ -66,7 +66,7 @@ The `IbanAttribute` does not require a property to be set, and as such a `null` 
 
 - [Register IbanNet](Dependency-injection)
 
-The `System.ComponentModel.DataAnnotations.ValidationContext` provides an `IServiceProvider` for resolving dependencies. IbanNet uses this to resolve an `IIbanValidator` which is then used to validate the user input. If no instance of `IIbanValidator` can be resolved from the IoC container an exception is thrown.
+The `System.ComponentModel.DataAnnotations.ValidationContext` provides an `IServiceProvider` for [resolving dependencies](https://docs.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.validationcontext.getservice). IbanNet uses this to resolve an `IIbanValidator` which is then used to validate the user input. If no instance of `IIbanValidator` can be resolved from the IoC container an exception is thrown.
 
 ## Additional info
 
