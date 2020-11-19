@@ -1,4 +1,4 @@
-The `IbanNet.DataAnnotations` package provides support to validate IBAN user input with Microsoft DataAnnotations.
+The [`IbanNet.DataAnnotations`](https://www.nuget.org/packages/IbanNet.DataAnnotations/) package provides support to validate IBAN user input with Microsoft DataAnnotations.
 
 ## Usage
 
