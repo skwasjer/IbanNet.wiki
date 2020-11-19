@@ -2,7 +2,7 @@ The following IoC integration packages are available:
 
 ### Microsoft.Extensions.DependencyInjection
 
-Install package [`IbanNet.DependencyInjection.ServiceProvider`](https://github.com/skwasjer/IbanNet.DependencyInjection/blob/master/src/IbanNet.DependencyInjection.ServiceProvider/README.md)
+Install package [`IbanNet.DependencyInjection.ServiceProvider`](https://www.nuget.org/packages/IbanNet.DependencyInjection.ServiceProvider/)
 
 Add IbanNet services:
 
@@ -23,7 +23,7 @@ services
 
 ### Autofac
 
-Install package [`IbanNet.DependencyInjection.Autofac`](https://github.com/skwasjer/IbanNet.DependencyInjection/blob/master/src/IbanNet.DependencyInjection.Autofac/README.md)
+Install package [`IbanNet.DependencyInjection.Autofac`](https://www.nuget.org/packages/IbanNet.DependencyInjection.Autofac/)
 
 Register IbanNet services:
 
