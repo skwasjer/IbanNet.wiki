@@ -1,4 +1,4 @@
-The `IbanNet.FluentValidation` package provides [FluentValidation](https://fluentvalidation.net/) support to validate IBAN user input.
+The `[IbanNet.FluentValidation](https://www.nuget.org/packages/IbanNet.FluentValidation/)` package provides [FluentValidation](https://fluentvalidation.net/) support to validate IBAN user input.
 
 ## Example model
 
