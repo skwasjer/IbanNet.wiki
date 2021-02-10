@@ -4,7 +4,7 @@ Install IbanNet via the Nuget package manager or `dotnet` cli.
 Install-Package IbanNet
 ```
 ```bat
-dotnet package add IbanNet
+dotnet add package IbanNet
 ```
 
 ---
