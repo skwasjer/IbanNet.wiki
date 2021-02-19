@@ -26,7 +26,7 @@ else
 - The validator ignores whitespace.
 - The validator rejects `null` (unlike the [FluentValidation](./IbanNet.FluentValidation)/[DataAnnotation](./IbanNet.DataAnnotations) integration packages, which intentionally allow null).
 - The validator 'may' be case sensitive. It will largely depend on the rules defined for each individual country.
-- Do not just trust that if the IBAN validates that the value is correctly formatted. Use the `IbanParser` instead to guarantee correct persistence/serialization of IBAN's to downstream systems (like databases, other API's).
+- Do not just assume that if the IBAN validates that the value is correctly formatted. Use the `IbanParser` instead to guarantee correct persistence/serialization of IBAN's to downstream systems (like databases, other API's).
 
 ## Error results
 
