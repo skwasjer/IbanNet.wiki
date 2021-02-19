@@ -25,15 +25,15 @@ else
 
 When an IBAN is invalid, the error is reported in the `ValidationResult.Error` property. Below a list of possible built-in errors:
 
-- `ErrorResult` (base type)
-- `IllegalCharactersResult`
-- `IllegalCountryCodeCharactersResult`
-- `InvalidCheckDigitsResult`
-- `InvalidLengthResult`
-- `InvalidStructureResult`
-- `UnknownCountryCodeResult`
-
-> Custom rules may return other result types.
+| Type | Description |
+| ---  | --- |
+| `ErrorResult` | The base type of all errors. Custom rules should derive from this type to provide their own specific error. |
+| `IllegalCharactersResult` | Contains non alphanumeric characters. |
+| `IllegalCountryCodeCharactersResult` | Contains invalid country code characters. |
+| `InvalidCheckDigitsResult` | Check digits are invalid. |
+| `InvalidLengthResult` | Length is invalid. |
+| `InvalidStructureResult` | Does not match expected pattern. |
+| `UnknownCountryCodeResult` | The country code is unknown (not registered with IbanNet). |
 
 ### Example
 
