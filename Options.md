@@ -31,7 +31,9 @@ var validator = new IbanValidator(new IbanValidatorOptions
 
 ## Strict vs loose validation
 
-IbanNet by default validates every IBAN using strict validation rules. You can choose to use loose validation mode, which then ignores the structure of an IBAN but does validate for check digits, length, etc. Potentially this could lead to false positives but on the flip side is around 20% faster.
+IbanNet by default validates every IBAN using strict validation rules. This is the default and recommended mode.
+
+You can however choose to use loose validation mode, which then ignores the structure of an IBAN but does validate for check digits, length, etc. Potentially this could lead to false positives but on the flip side is around 20% faster.
 
 To enable loose mode, configure the validator:
 
