@@ -1,0 +1,53 @@
+
+## IbanGenerator
+
+Use the `IbanGenerator` class to generate random IBAN's. The IBAN's generated will adhere to the country specific rules and have valid check digits. While the IBAN produced will pass validation, it may not be an actual valid bank account and should ONLY be used for testing purposes.
+
+There are a few ways to generate an IBAN:
+
+### Via ctor with default registry
+
+```csharp
+class TestClass
+{
+    [Fact]
+    public void MyTest()
+    {
+        var generator = new IbanGenerator();
+        Iban iban = generator.Generate("NL");
+    }
+}
+```
+
+### Via ctor with an `IIbanRegistry`
+
+```csharp
+class TestClass
+{
+    [Fact]
+    public void MyTest()
+    {
+        var generator = new IbanGenerator(new IbanRegistry { /* custom providers */ });
+        Iban iban = generator.Generate("NL");
+    }
+}
+```
+
+### Via dependency injection
+
+At runtime, when using DI integration package, you can also request an instance of `IIbanGenerator`.
+
+```csharp
+public class MyClass
+{
+    public MyClass(IIbanGenerator generator)
+    {
+        _generator = generator;
+    }
+
+    public void Hello()
+    {
+        Iban iban = _generator.Generate("NL")
+    }
+}
+```
