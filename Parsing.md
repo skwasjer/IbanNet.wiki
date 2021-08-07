@@ -25,5 +25,5 @@ bool success = parser.TryParse("NL91ABNA0417164300", out Iban iban);
 
 ## Sanitation
 
-- An IBAN value does not need to be sanitized for whitespace.
+- An IBAN value does not need to be sanitized for whitespace, before attempting to parse.
 - An IBAN value with mixed case can parse successfully but depends on each country its own specific rules.
