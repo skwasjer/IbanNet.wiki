@@ -9,7 +9,7 @@ IbanNet is by default using rules as defined by the [SWIFT registry](https://www
 
 ### Other registry providers
 
-IbanNet also supplies a registry provider based on data from Wikipedia. This patterns defined on Wikipedia however are less exact in comparison to Swift, and some information is missing. This library only provides this provider as an alternative, and should only be used in cases where you really need have support for countries that are defined on Wikipedia, but not officially acknowledged by SWIFT.
+IbanNet also supplies a registry provider based on data from Wikipedia. The patterns defined on Wikipedia however are less exact in comparison to Swift, and some information is missing. This library only provides this provider as an alternative, and should only be used in cases where you really need have support for countries that are defined on Wikipedia, but not officially acknowledged by SWIFT.
 
 Configure the provider through the options:
 
