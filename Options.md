@@ -11,7 +11,7 @@ IbanNet is by default using rules as defined by the [SWIFT registry](https://www
 
 IbanNet also supplies a registry provider based on data from [Wikipedia](https://en.wikipedia.org/wiki/International_Bank_Account_Number). The patterns defined on Wikipedia however are less exact in comparison to SWIFT, and some information is missing. This library only provides this provider as an alternative, and should only be used in cases where you really need have support for countries that are defined on Wikipedia, but not officially acknowledged by SWIFT.
 
-Configure the provider through the options:
+Configure providers through the options:
 
 ```csharp
 var validator = new IbanValidator(new IbanValidatorOptions
@@ -26,6 +26,8 @@ var validator = new IbanValidator(new IbanValidatorOptions
     }
 });
 ```
+
+> IbanNet will pick the ruleset for a country from a first provider that supports the given country.
 
 ## Custom post-validation rules
 
