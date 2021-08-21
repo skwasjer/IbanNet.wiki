@@ -21,7 +21,7 @@ var validator = new IbanValidator(new IbanValidatorOptions
         Providers =
         {
             new SwiftRegistryProvider(),   // Preferred
-            new WikipediaRegistryProvider  // If country not available in SWIFT, use Wikipedia.
+            new WikipediaRegistryProvider()  // If country not available in SWIFT, use Wikipedia.
         }
     }
 });
