@@ -27,7 +27,7 @@ var validator = new IbanValidator(new IbanValidatorOptions
 });
 ```
 
-> IbanNet will pick the ruleset for each country individually, from the first provider that supports the given country.
+> If multiple providers are registered, IbanNet will pick the ruleset for a specific country from the first provider that supports the given country.
 
 ## Custom post-validation rules
 
