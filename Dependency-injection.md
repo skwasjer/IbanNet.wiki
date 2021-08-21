@@ -47,10 +47,11 @@ container
 Both integrations provide the following services:
 
 - `IIbanValidator`
+- `IIbanGenerator`
 - `IIbanParser`
 
 ## Service lifetime
 
-The validator is designed to be used as a **singleton**, to reduce initialization time required for each indidivual validation. When the validator is first used, it loads the country rules once and for each country code that a validation is executed for, caches the strict rules as well, allowing reuse. This allows [higher throughput](../blob/master/test/IbanNet.Benchmark/BenchmarkResults.md) of validations which is especially beneficial in web API's.
+The validator is designed to be used as a **singleton**, to reduce initialization time required for each individual validation. When the validator is first used, it loads the country rules once and for each country code that a validation is executed for, caches the strict rules as well, allowing reuse. This allows [higher throughput](../blob/master/test/IbanNet.Benchmark/BenchmarkResults.md) of validations which is especially beneficial in web API's.
 
-The parser should be used as a transient service.
+> Avoid creating an instance of `IbanValidator` upon each individual validation.
