@@ -1,18 +1,17 @@
 The default options are fine for most use cases. IbanNet however does have a limited set of options:
 
 - Registry
-- Strict vs loose validation
 - Custom post-validation rules
 
 ## Registry
 
-IbanNet is using rules as defined by the [SWIFT registry](https://www.swift.com/standards/data-standards/iban) for strict validation mode to ensure validation is done according to the ISO 13616 standard. SWIFT is the official registration authority for national IBAN formats.
+IbanNet is by default using rules as defined by the [SWIFT registry](https://www.swift.com/standards/data-standards/iban) for strict validation mode to ensure validation is done according to the ISO 13616 standard. SWIFT is the official registration authority for national IBAN formats.
 
-### Custom registry provider
+### Other registry providers
 
-You can choose to implement a different provider by implementing `IIbanRegistryProvider` and `IStructureValidationFactory` and provide `IbanCountry` definitions based on different patterns.
+IbanNet also supplies a registry provider based on data from Wikipedia. This patterns defined on Wikipedia however are less exact in comparison to Swift, and some information is missing. This library only provides this provider as an alternative, and should only be used in cases where you really need have support for countries that are defined on Wikipedia, but not officially acknowledged by SWIFT.
 
-Configure the new provider through the options:
+Configure the provider through the options:
 
 ```csharp
 var validator = new IbanValidator(new IbanValidatorOptions
@@ -21,30 +20,12 @@ var validator = new IbanValidator(new IbanValidatorOptions
     {
         Providers =
         {
-            new MyCustomProvider()
+            new SwiftRegistryProvider(),   // Preferred
+            new WikipediaRegistryProvider  // If country not available in SWIFT, use Wikipedia.
         }
     }
 });
 ```
-
-> More providers may be added in the future to IbanNet, f.ex. for unofficial, or pending IBAN formats. But this is still TBD.
-
-## Strict vs loose validation
-
-IbanNet by default validates every IBAN using strict validation rules. This is the default and recommended mode.
-
-You can however choose to use loose validation mode, which then ignores the structure of an IBAN but does validate for check digits, length, etc. Potentially this could lead to false positives but on the flip side is around 20% faster.
-
-To enable loose mode, configure the validator:
-
-```csharp
-var validator = new IbanValidator(new IbanValidatorOptions
-{
-    ValidationMethod = ValidationMethod.Loose
-});
-```
-
-There are some legitimate use cases where loose validation is acceptable, for instance within internal service domain boundaries, where the assumption can be safely made that an IBAN has already been strictly validated in prior workflows/processes (for example through user input).
 
 ## Custom post-validation rules
 
