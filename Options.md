@@ -7,7 +7,7 @@ The default options are fine for most use cases. IbanNet however does have a lim
 
 IbanNet is by default using rules as defined by the [SWIFT registry](https://www.swift.com/standards/data-standards/iban) to validate strictly according to the ISO 13616 standard. SWIFT is the official registration authority for national IBAN formats.
 
-> Disclaimer: IbanNet is not endorsed or sponsored by SWIFT, or in any way affiliated.
+> Disclaimer: IbanNet is not endorsed or sponsored by SWIFT, or in any way affiliated. This library merely uses the specification as provided publicly by SWIFT.
 
 ### Other registry providers
 
