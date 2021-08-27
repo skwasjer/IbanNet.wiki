@@ -1,7 +1,7 @@
 The default options are fine for most use cases. IbanNet however does have a limited set of options:
 
-- Registry
-- Custom post-validation rules
+- [Registry](#registry)
+- [Custom post-validation rules](#custom-post-validation-rules)
 
 ## Registry
 
