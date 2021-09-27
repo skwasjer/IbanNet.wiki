@@ -3,14 +3,14 @@ The `Iban` type has limited `TypeConverter` support, allowing it the be converte
 - When converting from string to `Iban`, validation occurs automatically.
 - When converting from `Iban` to string the value is formatted using the '[Electronic](Formatting-an-IBAN)' format.
 
-## TypeConverter
+## IbanTypeConverter
 
 There may be cases where you do not have direct access to the parser, for example via other libraries/API's that are not extensible (or perhaps it is undesirable), but they do have type converter support (a good example is [JSON.NET/Newtonsoft](./JSON-support) and [AutoMapper](./Type-conversion#automapper)). In such case, the type converter decorated to the `Iban` type will be able to convert the Iban type to and from a string value, while also ensuring the IBAN's validity.
 
 Technically, under the hood something like this would happen:
 
 ```csharp
-TypeConverter typeConverter = TypeDescriptor.GetConverter(typeof(Iban));
+TypeConverter typeConverter = TypeDescriptor.GetConverter(typeof(Iban)); // returns instance of IbanTypeConverter
 Iban iban = (Iban)typeConverter.ConvertFromInvariantString("NL91 ABNA 0417 1643 00"); // Iban: NL91ABNA0417164300
 ```
 
