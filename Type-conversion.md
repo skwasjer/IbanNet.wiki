@@ -5,7 +5,7 @@ The `Iban` type has limited `TypeConverter` support, allowing it the be converte
 
 ## IbanTypeConverter
 
-There may be cases where you do not have direct access to the parser, for example via other libraries/API's that are not extensible (or perhaps it is undesirable), but they do have type converter support (a good example is [JSON.NET/Newtonsoft](./JSON-support) and [AutoMapper](./Type-conversion#automapper)). In such case, the type converter decorated to the `Iban` type will be able to convert the Iban type to and from a string value, while also ensuring the IBAN's validity.
+There may be cases where you do not have direct access to the parser, for example via other libraries/API's that are not extensible (or perhaps it is undesirable), but type converter support is available as an alternative (a good example is [JSON.NET/Newtonsoft](./JSON-support) and [AutoMapper](./Type-conversion#automapper)). In such case, the type converter decorated to the `Iban` type will be able to convert the Iban type to and from a string value, while also ensuring the IBAN's validity.
 
 Technically, under the hood something like this would happen:
 
