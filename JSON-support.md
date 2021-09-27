@@ -23,7 +23,7 @@ Payment payment2 = System.Text.Json.JsonSerializer.Deserialize<Payment>(json);
 bool isSame = payment2.Equals(payment1); // true
 ```
 
-## Newtonsoft.Json
+## Newtonsoft.Json / JSON.NET
 
 JSON.NET has type converter support and as such IbanNet does not provide a dedicated converter (mainly so that no dependency on Newtonsoft library is needed. Instead, for conversion [the provided type converter](./Type-conversion) will be used, requiring no additional setup or configuration.
 
