@@ -11,6 +11,7 @@
     * [Formatting an IBAN](./Formatting-an-IBAN)
     * [Equality](./Equality)
     * [Type conversion](./Type-conversion)
+    * [JSON support](./JSON-support)
   * [DataAnnotations](./IbanNet.DataAnnotations)
   * [FluentValidation](./IbanNet.FluentValidation)
   * [BBAN](./IbanNet.Extensions.Bban)
