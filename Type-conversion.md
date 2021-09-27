@@ -16,7 +16,7 @@ Iban iban = (Iban)typeConverter.ConvertFromInvariantString("NL91 ABNA 0417 1643 
 
 ## AutoMapper
 
-AutoMapper also has type converter support, so mapping in two directions is fairly straight forward to set up:
+AutoMapper has type converter support, so mapping in two directions is fairly straight forward to set up:
 
 ```csharp
 
