@@ -21,6 +21,6 @@ dotnet add package IbanNet
 
 ## Target frameworks
 
-- .NET 5.0
+- .NET 5.0, .NET 6.0
 - .NET Standard 1.2, 1.6, 2.0, 2.1
 - .NET Framework 4.5.2, 4.7.2
