@@ -35,6 +35,7 @@ public class MappingProfile : Profile
     public MappingProfile()
     {
         CreateMap<PaymentRequest, Payment>()
+            // AutoMapper will use the type converter, so mapping is simple:
             .ForMember(
                 dest => dest.BankAccountNumber,
                 opts => opts.MapFrom(src => src.BankAccountNumber)
