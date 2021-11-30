@@ -20,12 +20,12 @@ AutoMapper has type converter support, so mapping in two directions is fairly st
 
 ```csharp
 
-public class SampleRequestModel
+public class PaymentRequest
 {
     public string BankAccountNumber { get; set; }
 }
 
-public class SampleDto
+public class Payment
 {
     public Iban BankAccountNumber { get; set; }
 }
@@ -34,11 +34,12 @@ public class MappingProfile : Profile
 {
     public MappingProfile()
     {
-        CreateMap<SampleRequestModel, SampleDto>()
+        CreateMap<PaymentRequest, Payment>()
             .ForMember(
                 dest => dest.BankAccountNumber,
                 opts => opts.MapFrom(src => src.BankAccountNumber)
             )
+            // And it works both ways
             .ReverseMap();
     }
 }
