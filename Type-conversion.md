@@ -52,4 +52,4 @@ Unfortunately, most implementations that use type converters simply call [`Conve
 
 The good news is that the default behavior of IbanNet's IoC integration packages also set the static `Iban.Validator` instance and thus everything should still work (apart from exceptional use cases).
 
-In previous versions of IbanNet, the static validator instance was used in several places by IbanNet. Since v4 its only use case is for type conversion, to be used as fallback validator when no validator instance can be resolved from an IoC container. It will have a default validator instance, but you can also set it to a custom configured validator instance.
+> In previous versions of IbanNet, the static validator instance was used in several places by IbanNet. Since v4 its only use case is for type conversion, to be used as fallback validator when no validator instance can be resolved from an IoC container. It will have a default validator instance, but you can also set it to a custom configured validator instance.
