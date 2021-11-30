@@ -11,3 +11,7 @@ Debug.WriteLine(iban1 == iban2); // True
 Debug.WriteLine(iban1.Equals(iban2)); // True
 Debug.WriteLine(iban1 == iban3); // False
 Debug.WriteLine(iban1 != iban3); // True
+
+## Hash code
+
+The `Iban` type implements `GetHashCode()`, and thus can be used as a key for dictionaries.
