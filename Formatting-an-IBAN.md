@@ -19,10 +19,10 @@ You can also use `string.Format` or string interpolation using the format specif
 
 ```csharp
 // string.Format:
-Debug.WriteLine(string.Format("{0:P}", iban));  // NL91 ABNA 0417 1643 00
+Debug.WriteLine(string.Format("{0:P}", iban));          // NL91 ABNA 0417 1643 00
 
 // String interpolation:
-Debug.WriteLine($"{iban:E}");  // NL91ABNA0417164300
+Debug.WriteLine($"{iban:E}");                           // NL91ABNA0417164300
 ```
 
 
