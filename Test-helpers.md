@@ -8,7 +8,7 @@ There are a few ways to generate an IBAN:
 ### Via ctor with default registry
 
 ```csharp
-class TestClass
+public class TestClass
 {
     [Fact]
     public void MyTest()
@@ -25,7 +25,7 @@ class TestClass
 ### Via ctor with an `IIbanRegistry`
 
 ```csharp
-class TestClass
+public class TestClass
 {
     [Fact]
     public void MyTest()
