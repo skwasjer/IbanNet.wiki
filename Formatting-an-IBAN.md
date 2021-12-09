@@ -14,7 +14,7 @@ Iban iban = parser.Parse("NL91 ABNA 0417 1643 00");
 Debug.WriteLine(iban.ToString(IbanFormat.Obfuscated));  // XXXXXXXXXXXXXXXX4300
 
 // Or with string interpolation:
-Debug.WriteLine($"{iban:O}");  // XXXXXXXXXXXXXXXX4300
+Debug.WriteLine($"{iban:E}");  // NL91ABNA0417164300
 
 ```
 
