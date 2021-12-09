@@ -13,8 +13,8 @@ IIbanParser parser = new IbanParser(new IbanValidator());
 Iban iban = parser.Parse("NL91 ABNA 0417 1643 00");
 Debug.WriteLine(iban.ToString(IbanFormat.Obfuscated));  // XXXXXXXXXXXXXXXX4300
 
-// string.format:
-Debug.WriteLine(string.format("{0:P}", iban));  // NL91 ABNA 0417 1643 00
+// string.Format:
+Debug.WriteLine(string.Format("{0:P}", iban));  // NL91 ABNA 0417 1643 00
 
 // String interpolation:
 Debug.WriteLine($"{iban:E}");  // NL91ABNA0417164300
