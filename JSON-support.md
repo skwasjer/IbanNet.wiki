@@ -43,8 +43,7 @@ Payment payment2 = JsonConvert.DeserializeObject<Payment>(json);
 bool isSame = payment2.Equals(payment1); // true
 ```
 
-##
 
-## Caveat
+#### Caveat
 
 Note that if no dependency injection is used (for both variants of JSON support), internally IbanNet will use the `Iban.Validator` instance. If you have customized the `IbanValidator` options (eg. custom rules, or different registry provider), you must also set the static validator instance to allow the JSON deserializer to pick up the specific validator instance. This is a deprecated mechanism and may be removed in the future, thus, depending on this form of JSON support may then break. Therefor it is recommended to use dependency injection instead at all times so that you do not worry about this.
