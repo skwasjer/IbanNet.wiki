@@ -38,7 +38,7 @@ public class TestClass
 
 ### Via dependency injection
 
-At runtime, when using DI integration package, you can also request an instance of `IIbanGenerator`.
+At runtime, when using one of the [DI integration packages](./Dependency-injection), you can also request an instance of `IIbanGenerator`.
 
 ```csharp
 public class MyClass
