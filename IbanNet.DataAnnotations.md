@@ -72,6 +72,6 @@ The `System.ComponentModel.DataAnnotations.ValidationContext` provides an `IServ
 
 For more detailed info please visit:
 
-- [Basic Introduction to Data Annotation in .Net Framework](https://code.msdn.microsoft.com/Basic-Introduction-to-Data-244734a4)
+- [Part 6: Using Data Annotations for Model Validation](https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions/mvc-music-store/mvc-music-store-part-6)
 - [System.ComponentModel.DataAnnotations Namespace](https://msdn.microsoft.com/en-US/library/System.ComponentModel.DataAnnotations.aspx)
 
