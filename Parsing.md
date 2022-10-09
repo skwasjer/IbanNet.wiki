@@ -4,7 +4,7 @@ An IBAN can be parsed into an `Iban` type using the `IbanParser` class:
 IIbanParser parser = new IbanParser(new IbanValidator());
 try
 {
-    Iban iban = parser.Parse("NL91ABNA0417164300");
+    Iban iban = parser.Parse("NL91 ABNA 0417 1643 00");
 }
 catch (IbanFormatException ex)
 {
@@ -20,7 +20,7 @@ Alternatively to parse an IBAN without throwing an exception, use `TryParse`.
 
 ```csharp
 IIbanParser parser = new IbanParser(new IbanValidator());
-bool success = parser.TryParse("NL91ABNA0417164300", out Iban iban);
+bool success = parser.TryParse("NL91 ABNA 0417 1643 00", out Iban iban);
 ```
 
 ## Sanitation
