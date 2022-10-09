@@ -28,7 +28,7 @@ else
 - The validator MAY be case sensitive, if so defined in the country specific pattern.
 - The validator rejects `null` (unlike the [FluentValidation](./IbanNet.FluentValidation)/[DataAnnotation](./IbanNet.DataAnnotations) integration packages, which intentionally allow null).
 
-:warning: The integration packages for `DataAnnotations` and `FluentValidation` behave slighly differently. When using those, do not just assume that if the IBAN validates that the value is [correctly formatted](./Formatting-an-IBAN). Use the `IbanParser` after successful validation instead, to guarantee correct persistence/serialization of IBAN's to downstream systems (like databases, other API's), using the `Iban.ToString()` formatting API.
+:warning: The integration packages for `DataAnnotations` and `FluentValidation` behave slighly differently. Check the individual documentation for the nuances. Important is to realize that when using these packages, that if an IBAN validates, the input value is not necessarily [correctly formatted](./Formatting-an-IBAN). Use the `IbanParser` after successful validation instead, to guarantee correct persistence/serialization of IBAN's to downstream systems (like databases, other API's), using the `Iban.ToString()` formatting API.
 
 ## Error results
 
