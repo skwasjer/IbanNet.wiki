@@ -25,7 +25,7 @@ else
 
 - When using the validator directly, it validates the input to exactly match the defined country specific pattern.
 - The validator does NOT ignore spaces, unless explicitly defined in the country specific pattern.
-- The validator MAY be case sensitive, this is defined in the country specific pattern.
+- The validator MAY be case sensitive, if so defined in the country specific pattern.
 - The validator rejects `null` (unlike the [FluentValidation](./IbanNet.FluentValidation)/[DataAnnotation](./IbanNet.DataAnnotations) integration packages, which intentionally allow null).
 
 :warning: The integration packages for `DataAnnotations` and `FluentValidation` behave slighly differently. When using those, do not just assume that if the IBAN validates that the value is [correctly formatted](./Formatting-an-IBAN). Use the `IbanParser` after successful validation instead, to guarantee correct persistence/serialization of IBAN's to downstream systems (like databases, other API's), using the `Iban.ToString()` formatting API.
