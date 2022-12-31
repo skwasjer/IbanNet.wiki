@@ -14,7 +14,7 @@
     * [JSON support](./JSON-support)
   * [DataAnnotations](./IbanNet.DataAnnotations)
   * [FluentValidation](./IbanNet.FluentValidation)
-  * [Builders](./Builders)
+  * [IbanBuilder](./IbanBuilder)
   * Miscellaneous
     * [BBAN](./IbanNet.Extensions.Bban)
     * [Test helpers](./Test-helpers)
