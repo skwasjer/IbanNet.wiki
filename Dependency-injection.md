@@ -44,10 +44,10 @@ container
 
 Both integrations provide the following services:
 
-- `IIbanValidator`
-- `IIbanParser`
-- `IIbanRegistry`
-- `IIbanGenerator`
+- [`IIbanValidator`](./Validating-an-IBAN)
+- [`IIbanParser`](./Parsing)
+- [`IIbanRegistry`](./Options)
+- [`IIbanGenerator`](./Test-helpers)
 
 ## Service lifetime
 
