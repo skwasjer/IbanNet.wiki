@@ -45,8 +45,9 @@ container
 Both integrations provide the following services:
 
 - `IIbanValidator`
-- `IIbanGenerator`
 - `IIbanParser`
+- `IIbanRegistry`
+- `IIbanGenerator`
 
 ## Service lifetime
 
