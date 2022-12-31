@@ -2,7 +2,8 @@ The `IbanBuilder` can be used to infer an IBAN from bank, branch and account num
 
 The information needed to generate a valid IBAN depends per country. Some countries may require that you have the bank, branch and account number information, where others may only require the bank and account number information. 
 
-1. To infer an IBAN, start by getting the country specific information from the `IIbanRegistry`.
+To infer an IBAN:
+1. Start by getting the country specific information from the `IIbanRegistry`.
 2. Then, using the builder, supply all the information and invoke `.Build()`.
 
 ### Example
