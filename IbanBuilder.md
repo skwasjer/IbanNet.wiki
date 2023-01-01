@@ -22,4 +22,4 @@ if (registry.TryGetValue("GB", out IbanCountry country))
 }
 ```
 
-> Note: you may want to consider handling the `BankAccountBuilderException` which may occur when calling `.Build()`
+> Note: you may want to consider handling the `BankAccountBuilderException` which may occur when calling the `.Build()` method.
