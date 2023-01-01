@@ -6,8 +6,6 @@ To infer an IBAN:
 1. Start by getting the country specific information from the `IIbanRegistry`.
 2. Then, using the builder, supply all the information and invoke `.Build()`.
 
-> Note: be prepared to handle exceptions when calling `.Build()`
-
 ### Example
 ```csharp
 IIbanRegistry registry = IbanRegistry.Default; // Or use IIbanRegistry from a DI container.
@@ -24,4 +22,4 @@ if (registry.TryGetValue("GB", out IbanCountry country))
 }
 ```
 
-```
+> Note: be prepared to handle exceptions when calling `.Build()`
