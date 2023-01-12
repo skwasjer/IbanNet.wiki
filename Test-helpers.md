@@ -54,3 +54,7 @@ public class MyClass
     }
 }
 ```
+
+## More information
+
+[Check out this fiddle](https://dotnetfiddle.net/wqjTb9) for a working example.
