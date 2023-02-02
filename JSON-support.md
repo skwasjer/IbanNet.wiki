@@ -1,7 +1,7 @@
-The `Iban` type supports serialization to and from JSON. This allows the type to be used directly in your models/contracts.
+The `Iban` type supports serialization to and from JSON. This allows the type to be used directly in your models/DTO/API contracts (versus using the `string` type), while retaining the ability to be represented in JSON correctly.
 
-- When deserializing from string to `Iban`, validation occurs automatically.
-- When serializing from `Iban` to string the value is formatted using the '[Electronic](Formatting-an-IBAN)' format.
+- When deserializing from `string` to `Iban`, validation occurs automatically.
+- When serializing from `Iban` to `string`, the value is formatted using the [Electronic](Formatting-an-IBAN) format.
 
 ## System.Text.Json
 
