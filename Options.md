@@ -33,7 +33,7 @@ var validator = new IbanValidator(new IbanValidatorOptions
 
 ### Roll your own `IIbanRegistryProvider`
 
-If you wish to extend or override rules defined by the built-in providers, implement `IIbanRegistryProvider`. For examples of such an implementation, you can look at the source code of the built-in providers.
+If you wish to extend or override validation patterns defined by the built-in providers, implement `IIbanRegistryProvider`. For examples of such an implementation, you can look at the source code of the built-in providers.
 
 ## Custom post-validation rules
 
