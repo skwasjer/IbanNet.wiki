@@ -31,6 +31,10 @@ var validator = new IbanValidator(new IbanValidatorOptions
 
 > If multiple providers are registered, IbanNet will pick the ruleset for a specific country from the first provider that supports the given country.
 
+### `IIbanRegistryProvider`
+
+If you wish to extend or override rules defined by the built-in providers, implement `IIbanRegistryProvider`. For examples of such an implementation, you can look at the source code of the built-in providers.
+
 ## Custom post-validation rules
 
 To apply additional validation logic, implement `IIbanValidationRule` and a custom error result. Custom rules will always be executed 'after' built-in validation has succeeded, so in that respect you can be sure the IBAN is valid when the rule executes. What extra logic is applied is up to you.
