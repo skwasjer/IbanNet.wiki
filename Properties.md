@@ -10,4 +10,4 @@ Console.WriteLine(iban.BankIdentifier);                  // NWBK
 Console.WriteLine(iban.BranchIdentifier);                // 601613
 ```
 
-> Note that `BankIdentifier` and `BranchIdentifier` are not supported for all countries and registry providers, in which case `null` will be returned. The identifiers are guaranteed not `null` when the country specification defines positional information for either.
+> Note that `BankIdentifier` and `BranchIdentifier` are not supported for all countries and registry providers, in which case `null` will be returned. The identifiers are guaranteed not `null` when the country specification defines positional information.
