@@ -15,7 +15,7 @@ Or add IbanNet services with configuration:
 ```csharp
 services
     .AddIbanNet(opts => opts
-        .UseRegistryProvider(new SwiftRegistryProvider())
+        .UseRegistryProvider(new MyCustomRegistryProvider())
         .WithRule<MyCustomRule>()
     );
 ```
@@ -35,7 +35,7 @@ Or register IbanNet services with configuration:
 ```csharp
 container
     .RegisterIbanNet(opts => opts
-        .UseRegistryProvider(new SwiftRegistryProvider())
+        .UseRegistryProvider(new MyCustomRegistryProvider())
         .WithRule<MyCustomRule>()
     );
 ```
