@@ -4,7 +4,7 @@ The following IoC integration packages are available:
 
 Install package [`IbanNet.DependencyInjection.ServiceProvider`](https://www.nuget.org/packages/IbanNet.DependencyInjection.ServiceProvider/)
 
-Add IbanNet services:
+Add IbanNet services with defaults:
 
 ```csharp
 services.AddIbanNet();
@@ -24,7 +24,7 @@ services
 
 Install package [`IbanNet.DependencyInjection.Autofac`](https://www.nuget.org/packages/IbanNet.DependencyInjection.Autofac/)
 
-Register IbanNet services:
+Register IbanNet services with defaults:
 
 ```csharp
 container.RegisterIbanNet();
