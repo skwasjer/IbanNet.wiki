@@ -53,4 +53,4 @@ Both integrations provide the following services:
 
 The validator is designed to be used as a **singleton**, to reduce initialization time required for each individual validation. When the validator is first used, it loads the country rules once and for each country code that a validation is executed for, the rules are prepared and cached. This allows [higher throughput](../blob/main/test/IbanNet.Benchmark/BenchmarkResults.md) of validations which is especially beneficial in web API's.
 
-> Avoid creating an instance of `IbanValidator` upon each individual validation.
+> Avoid creating an instance of `IbanValidator` upon each individual validation. If you need further proof, look at the [benchmark results](https://github.com/skwasjer/IbanNet/blob/main/test/IbanNet.Benchmark/BenchmarkResults.md).
