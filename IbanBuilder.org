@@ -7,19 +7,18 @@ To infer an IBAN:
 2. Then, using the builder, supply all the information and invoke `.Build()`.
 
 ### Example
+
 ```csharp
 IIbanRegistry registry = IbanRegistry.Default; // Or use IIbanRegistry from a DI container.
-if (registry.TryGetValue("GB", out IbanCountry country))
-{
-    string iban = new IbanBuilder()
-        .WithCountry(country)
-        .WithBankIdentifier("NWBK")
-        .WithBranchIdentifier("601613")
-        .WithBankAccountNumber("31926819")
-        .Build();
 
-    Console.WriteLine(iban); // GB29NWBK60161331926819
-}
+string iban = new IbanBuilder()
+    .WithCountry("GB", registry)
+    .WithBankIdentifier("NWBK")
+    .WithBranchIdentifier("601613")
+    .WithBankAccountNumber("31926819")
+    .Build();
+
+Console.WriteLine(iban); // GB29NWBK60161331926819
 ```
 
 > Note: you may want to consider handling the `BankAccountBuilderException` which may occur when calling the `.Build()` method.
