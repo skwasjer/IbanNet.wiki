@@ -6,7 +6,7 @@
   * [Options](./Options)
   * [Dependency injection](./Dependency-injection)
   * [Iban type](./Iban-type)
-    * [Parsing](./Parsing)
+    * [Parsing an IBAN](./Parsing)
     * [Properties](./Properties)
     * [Formatting an IBAN](./Formatting-an-IBAN)
     * [Equality](./Equality)
