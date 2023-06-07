@@ -1,7 +1,7 @@
 
 ## IbanGenerator
 
-Use the `IbanGenerator` class to generate random IBAN's. The IBAN's generated will adhere to the country specific rules and have valid check digits. While the IBAN produced will pass validation, it may not be an actual valid bank account and should - for obvious reasons - ONLY be used for testing purposes.
+Use the `IbanGenerator` class to generate random IBAN's. The IBAN's generated will adhere to the country specific rules and have valid check digits. While the IBAN produced will pass validation, it may not be an actual valid bank account and - for obvious reasons - should ONLY be used for testing purposes.
 
 There are a few ways to generate an IBAN:
 
