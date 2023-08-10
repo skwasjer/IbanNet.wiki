@@ -7,7 +7,7 @@ The [`IbanNet.DataAnnotations`](https://www.nuget.org/packages/IbanNet.DataAnnot
 ```csharp
 public class InputModel
 {
-    [Iban]
+    [Iban(Strict = true)]
     [Required]
     public string BackAccountNumber { get; set; }
 }
