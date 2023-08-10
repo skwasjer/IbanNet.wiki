@@ -58,6 +58,10 @@ public class MyController : Controller
 
 > Note that model validation by parameter is not supported by every version of ASP.NET Core. If you experience problems, use a complex model and a property instead (see above).
 
+### Strict
+
+By default, IBAN's submitted to the validator will be validated strictly according to the IBAN registry. If you wish to allow more relaxed validation that ignores casing and whitespace, set the `Strict` boolean on the attribute to false.
+
 ## Not required
 
 The `IbanAttribute` does not require a property to be set, and as such a `null` value will be validated successfully. An empty string property however IS considered invalid. To disallow `null` values add the [`RequiredAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.requiredattribute).
