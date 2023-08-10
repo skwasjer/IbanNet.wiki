@@ -60,7 +60,7 @@ public class MyController : Controller
 
 ### Strict
 
-By default, IBAN's submitted to the validator will be validated strictly according to the IBAN registry. If you wish to allow more relaxed validation that ignores casing and whitespace, set the `Strict` boolean on the attribute to false. It is however recommended that if you do so, to use the `IbanParser` to parse the value to ensure it is fully conformant to the ISO 13616 specification, before persisting the value in a database or use it otherwise.
+By default, IBAN's submitted to the validator will be validated strictly according to the ISO 13616 (if using the SWIFT registry provider). If you wish to allow more relaxed validation that ignores casing rules and whitespace in the user input, set the `Strict` boolean on the attribute to false. It is however recommended that if you do so, to use the `IbanParser` to parse the value to ensure it is fully conformant to the ISO 13616 specification, before persisting the value in a database or use it otherwise.
 
 ## Not required
 
