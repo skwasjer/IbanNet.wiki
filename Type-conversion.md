@@ -5,50 +5,36 @@ The `Iban` type comes with `TypeConverter` support, allowing it the be converted
 
 ## IbanTypeConverter
 
-There may be cases where you do not have direct access to the parser, for example via other libraries/API's that are not extensible (or perhaps it is undesirable), but type converter support is available as an alternative (a good example is [JSON.NET/Newtonsoft](./JSON-support) and [AutoMapper](./Type-conversion#automapper)). In such case, the type converter decorated to the `Iban` type will be able to convert an instance to and from a `string` value, while also ensuring the IBAN's validity.
+There may be cases where you do not have direct access to the parser, or you are building generic converters/serializers where you do not know the type (to convert) at compile time, or you are using other libraries/API's that are not extensible but they do support type conversion.
 
-Technically, under the hood something like this would happen:
+An example is the JSON support for the `Iban` type via [JSON.NET/Newtonsoft](./JSON-support), which is entirely relying on type conversion.
 
-```csharp
-TypeConverter typeConverter = TypeDescriptor.GetConverter(typeof(Iban)); // returns instance of IbanTypeConverter
-Iban iban = (Iban)typeConverter.ConvertFromInvariantString("NL91 ABNA 0417 1643 00"); // Iban: NL91ABNA0417164300
-```
+### Examples
 
-## AutoMapper
-
-AutoMapper has type converter support, so mapping in two directions is fairly straight forward to set up:
+#### From `string` type To `Iban` type:
 
 ```csharp
+Type type = typeof(Iban);
+string strValue = "NL91 ABNA 0417 1643 00";
 
-public class PaymentRequest
-{
-    public string BankAccountNumber { get; set; }
-}
-
-public class Payment
-{
-    public Iban BankAccountNumber { get; set; }
-}
-
-public class MappingProfile : Profile
-{
-    public MappingProfile()
-    {
-        CreateMap<PaymentRequest, Payment>()
-            // AutoMapper will use the type converter, so mapping is simple:
-            .ForMember(
-                dest => dest.BankAccountNumber,
-                opts => opts.MapFrom(src => src.BankAccountNumber)
-            )
-            // And it works both ways
-            .ReverseMap();
-    }
-}
+TypeConverter typeConverter = TypeDescriptor.GetConverter(type); // returns instance of IbanTypeConverter
+object value = typeConverter.ConvertFromInvariantString(strValue); // returns Iban: NL91ABNA0417164300
 ```
+
+#### From `Iban` type to `string`:
+
+```csharp
+object value = ...; // a value of type Iban;
+
+TypeConverter typeConverter = TypeDescriptor.GetConverter(value.GetType()); // returns instance of IbanTypeConverter
+string strIban = typeConverter.ConvertToInvariantString(value);
+```
+
+Note: this produces effectively the same result as calling `value.ToString()` itself. It depends entirely on your use case.
 
 #### Caveat
 
-Unfortunately, most implementations that use type converters simply call [`ConvertFrom(Object)`](https://docs.microsoft.com/en-us/dotnet/api/system.componentmodel.typeconverter.convertfrom) (including those listed above) as opposed to [`ConvertFrom(ITypeDescriptorContext,CultureInfo,Object)`](https://docs.microsoft.com/en-us/dotnet/api/system.componentmodel.typeconverter.convertfrom). This means that an `IIbanValidator` cannot be resolved using the `IServiceProvider` provided by `ITypeDescriptorContext` since it will always return `null`. In such case, type conversion falls back to using the static `Iban.Validator` instance.
+Unfortunately, most implementations that use type converters simply call [`ConvertFrom(Object)`](https://docs.microsoft.com/en-us/dotnet/api/system.componentmodel.typeconverter.convertfrom) (including the examples listed above) as opposed to [`ConvertFrom(ITypeDescriptorContext,CultureInfo,Object)`](https://docs.microsoft.com/en-us/dotnet/api/system.componentmodel.typeconverter.convertfrom). This means that an `IIbanValidator` cannot be resolved using the `IServiceProvider` provided by `ITypeDescriptorContext` since it will always return `null`. In such case, type conversion falls back to using the static `Iban.Validator` instance.
 
 The good news is that the default behavior of IbanNet's IoC integration packages also set the static `Iban.Validator` instance and thus everything should still work (apart from exceptional use cases).
 
