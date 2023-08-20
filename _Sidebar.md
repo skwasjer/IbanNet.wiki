@@ -12,6 +12,8 @@
     * [Equality](./Equality)
     * [Type conversion](./Type-conversion)
     * [JSON conversion](./JSON-support)
+    * Object mapping examples
+      * [AutoMapper](./AutoMapper-example)
   * [DataAnnotations](./IbanNet.DataAnnotations)
   * [FluentValidation](./IbanNet.FluentValidation)
   * [IbanBuilder](./IbanBuilder)
