@@ -7,7 +7,7 @@ The `Iban` type comes with `TypeConverter` support, allowing it the be converted
 
 There may be cases where you do not have direct access to the parser, or you are building generic converters/serializers where you do not know the type (to convert) at compile time, or you are using other libraries/API's that are not extensible but they do support type conversion.
 
-An example is the JSON support for the `Iban` type via [JSON.NET/Newtonsoft](./JSON-support), which is entirely relying on type conversion.
+An example is the JSON support for the `Iban` type via [JSON.NET/Newtonsoft](./JSON-support), which is entirely relying on type conversion without IbanNet having to take a dependency on the Newtonsoft library.
 
 ### Examples
 
