@@ -8,7 +8,9 @@ try
 }
 catch (IbanFormatException ex)
 {
-    ...
+    if (ex.Result is InvalidCheckDigitsResult) {
+        ...
+    }
 }
 ```
 
