@@ -1,0 +1,32 @@
+The `Iban` type can be used in your domain and easily persisted in a `varchar` field with Entity Framework using a value converter.
+
+https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions
+
+Your entity configuration would look something like this:
+
+```csharp
+public record Account(Iban AccountNumber);
+
+public class MyDbContext : DbContext
+{
+    private IIbanParser _ibanParser;
+
+    public MyDbContext(IIbanParser ibanParser)
+    {
+        _ibanParser = ibanParser;
+    }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        var accountType = modelBuilder.Entity<Account>();
+
+        accountType
+            .Property(e => e.AccountNumber)
+            .HasColumnType("varchar(34)")
+            .HasConversion(
+                iban => iban.ToString(IbanFormat.Electronic),
+                ibanStr => _ibanParser.Parse(ibanStr)
+            );
+    }
+}
+```
