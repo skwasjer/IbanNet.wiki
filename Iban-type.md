@@ -7,5 +7,8 @@ The type implements several interoperability interfaces and provides helper meth
 * [Test for equality](./Equality)
 * [Type conversion to and from string](./Type-conversion)
 * [JSON conversion](./JSON-support)
+* Object mapping examples
+  * [AutoMapper](https://github.com/skwasjer/IbanNet/wiki/AutoMapper-example)
+  * [Entity Framework](https://github.com/skwasjer/IbanNet/wiki/Entity-Framework)
 
-Check some working code examples in the repository [./examples](../tree/main/examples) folder for some use cases.
+Or check some working code examples in the repository [./examples](../tree/main/examples) folder for some use cases.
