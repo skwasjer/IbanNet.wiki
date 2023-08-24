@@ -14,6 +14,7 @@
     * [JSON conversion](./JSON-support)
     * Object mapping examples
       * [AutoMapper](./AutoMapper-example)
+      * [Entity Framework](./Entity-Framework)
   * [DataAnnotations](./IbanNet.DataAnnotations)
   * [FluentValidation](./IbanNet.FluentValidation)
   * [IbanBuilder](./IbanBuilder)
