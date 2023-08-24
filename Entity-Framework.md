@@ -1,4 +1,4 @@
-The `Iban` type can be used in your domain and easily persisted in a `varchar` field with Entity Framework using a value converter.
+The `Iban` type can be used in your domain and easily persisted in a `varchar(34)` field with Entity Framework using a value converter.
 
 https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions
 
@@ -30,3 +30,5 @@ public class MyDbContext : DbContext
     }
 }
 ```
+
+> The maximum length of any IBAN is 34. The maximum length varies per country.
