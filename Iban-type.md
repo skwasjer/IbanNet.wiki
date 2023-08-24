@@ -8,4 +8,4 @@ The type implements several interoperability interfaces and provides helper meth
 * [Type conversion to and from string](./Type-conversion)
 * [JSON conversion](./JSON-support)
 
-Check some examples in the repository [./examples](../tree/main/examples) folder for some use cases.
+Check some working code examples in the repository [./examples](../tree/main/examples) folder for some use cases.
