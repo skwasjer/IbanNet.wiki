@@ -36,4 +36,4 @@ public sealed class MyProfile : Profile
 
 Make sure to register both mapping profiles with AutoMapper, and you're done!
 
-[See here](https://github.com/skwasjer/IbanNet/tree/main/examples/AutoMapper) for a working example.
+[See here](https://github.com/skwasjer/IbanNet/tree/main/examples/AutoMapper) for a similar working example.
