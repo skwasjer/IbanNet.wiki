@@ -11,4 +11,4 @@ The type implements several interoperability interfaces and provides helper meth
   * [AutoMapper](https://github.com/skwasjer/IbanNet/wiki/AutoMapper-example)
   * [Entity Framework](https://github.com/skwasjer/IbanNet/wiki/Entity-Framework)
 
-Or check some working code examples in the repository [./examples](../tree/main/examples) folder for some use cases.
+Do check some working code examples in the repository [./examples](../tree/main/examples) folder for some use cases.
