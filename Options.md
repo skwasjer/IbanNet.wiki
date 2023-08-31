@@ -41,32 +41,25 @@ If you wish to extend or override validation patterns defined by the built-in pr
 
 To apply additional validation logic, implement `IIbanValidationRule` and a custom error result. Custom rules will always be executed 'after' built-in validation has succeeded, so in that respect you can be sure the IBAN is valid when the rule executes. What extra logic is applied is up to you.
 
-Use cases could be to verify banks, branch codes, etc. or for example to reject certain countries:
+Use cases could be to verify banks, branch codes, etc.:
 
 ```csharp
-class CountryNotAcceptedError : ErrorResult
+class MyCustomEror : ErrorResult
 {
-    public CountryNotAcceptedError(string countryCode)
-        : base($"Bank account numbers from country '{countryCode}' not accepted.")
+    public MyCustomEror (string countryCode)
+        : base($"Something was wrong.")
     {
     }
 }
 
-class RejectCountryRule : IIbanValidationRule
+class MyCustomRule : IIbanValidationRule
 {
-    private readonly ISet<string> _rejectedCountryCodes;
-
-    public RejectCountryRule(IEnumerable<string> rejectedCountryCodes)
-    {
-        _rejectedCountryCodes = new HashSet<string>(rejectedCountryCodes);
-    }
-
     public ValidationRuleResult Validate(ValidationRuleContext context)
     {
-        if (_rejectedCountryCodes.Contains(context.Country.TwoLetterISORegionName))
+        if (context.Value == "xxx")
         {
             // Return custom error if not valid.
-            return new CountryNotAcceptedError(context.Country.TwoLetterISORegionName);
+            return new MyCystomError();
         }
 
         // Success.
@@ -82,10 +75,11 @@ var validator = new IbanValidator(new IbanValidatorOptions
 {
     Rules =
     {
-        // Reject IBAN's from NL and GB.
-        new RejectCountryRule(new [] { "NL", "GB" })
+        new MyCustomRule()
     }
 });
 ```
 
-> Note: you can also implement these types of extra validation through FluentValidation or DataAnnotations, but this is up to you. If you do not want to impose a specific dependency on any of these validation frameworks, implementing a custom rule may be a good idea.
+IbanNet also has a few built-in additional rules that are not active by default, but you can register in the same way:
+- `AcceptCountryRule` accepts IBAN's from specific countries and rejects all others.
+- `RejectCountryRule` rejects IBAN's from specific countries and accepts all others.
