@@ -46,7 +46,7 @@ Use cases could be to verify banks, branch codes, etc.:
 ```csharp
 class MyCustomEror : ErrorResult
 {
-    public MyCustomEror (string countryCode)
+    public MyCustomEror()
         : base($"Something was wrong.")
     {
     }
