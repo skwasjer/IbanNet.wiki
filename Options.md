@@ -13,7 +13,7 @@ The (default) registry containing the SWIFT specification can be used in code by
 
 ### Other registry providers
 
-IbanNet also supplies a registry provider based on data from [Wikipedia](https://en.wikipedia.org/wiki/International_Bank_Account_Number). The patterns defined on Wikipedia however are less exact in comparison to SWIFT, and some information is missing. This library only offers this provider as an alternative or supplement, and should only be used in cases where you really need have support for countries that are defined on Wikipedia, but not officially acknowledged by SWIFT.
+IbanNet also supplies a registry provider based on data from [Wikipedia](https://en.wikipedia.org/wiki/International_Bank_Account_Number). The patterns defined on Wikipedia however are less exact in comparison to SWIFT, and some information is missing. This library only offers this provider as an alternative or supplement, and should only be used in cases where you really need have support for countries that are listed on Wikipedia, but not officially acknowledged by SWIFT.
 
 Configure (any) additional providers through the options, after adding the primary `SwiftRegistryProvider`:
 
