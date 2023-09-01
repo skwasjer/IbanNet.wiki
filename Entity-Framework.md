@@ -2,7 +2,7 @@ The `Iban` type can be used in your domain and easily persisted in a `varchar(34
 
 > The maximum length of any IBAN in electronic format is 34 characters. The actual length varies by country.
 
-Your entity configuration would look something like this:
+Your entity configuration on a typical SQL database would look something like this:
 
 ```csharp
 public record Account(Iban AccountNumber);
