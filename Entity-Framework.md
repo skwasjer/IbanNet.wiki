@@ -31,4 +31,4 @@ public class MyDbContext : DbContext
 }
 ```
 
-> The maximum length of any IBAN is 34. The maximum length varies per country.
+> The maximum length of any IBAN is 34. The length varies per country.
