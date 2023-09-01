@@ -1,6 +1,6 @@
 The `Iban` type can be used in your domain and easily persisted in a `varchar(34)` field with Entity Framework using a value converter.
 
-> The maximum length of any IBAN is 34 characters, if not 'prettified'. The actual length varies by country.
+> The maximum length of any IBAN is 34 characters. The actual length varies by country.
 
 Your entity configuration would look something like this:
 
