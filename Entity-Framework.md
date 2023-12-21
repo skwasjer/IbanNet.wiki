@@ -5,7 +5,7 @@ The `Iban` type can be used in your domain and easily persisted in a `varchar(34
 Your entity configuration on a typical SQL database would look something like this:
 
 ```csharp
-public record Account(Iban AccountNumber);
+public record Account(Iban BankAccountNumber);
 
 public class MyDbContext : DbContext
 {
@@ -21,7 +21,7 @@ public class MyDbContext : DbContext
         var accountType = modelBuilder.Entity<Account>();
 
         accountType
-            .Property(e => e.AccountNumber)
+            .Property(e => e.BankAccountNumber)
             .HasColumnType("varchar(34)")
             .HasConversion(
                 iban => iban.ToString(IbanFormat.Electronic),
