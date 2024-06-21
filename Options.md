@@ -81,5 +81,6 @@ var validator = new IbanValidator(new IbanValidatorOptions
 ```
 
 IbanNet also has a few built-in additional rules that are not active by default, but you can register in the same way:
-- `AcceptCountryRule` accepts IBAN's from specific countries and rejects all others.
-- `RejectCountryRule` rejects IBAN's from specific countries and accepts all others.
+- `AcceptCountryRule` accepts IBANs from specific countries and rejects all others.
+- `RejectCountryRule` rejects IBANs from specific countries and accepts all others.
+- `QrIbanRule` verifies that IBANs are valid (Swiss) QR IBANs.
