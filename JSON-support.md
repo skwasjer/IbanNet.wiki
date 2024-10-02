@@ -5,7 +5,9 @@ The `Iban` type supports serialization to and from JSON. This allows the type to
 
 ## System.Text.Json
 
-Since IbanNet 5.1 and for .NET 5 and up, IbanNet comes with built-in support for `System.Text.Json`.
+IbanNet comes with built-in support for `System.Text.Json` to serialize/deserialize the `Iban` type to and from JSON.
+
+> All target frameworks from .NET Standard 2.0 and .NET 6.0 and up are supported. IbanNet targetting .NET Framework 4.x does not support JSON conversion.
 
 ### Example
 
