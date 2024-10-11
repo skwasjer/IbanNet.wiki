@@ -37,4 +37,4 @@ var validator = new IbanValidator(IbanRegistry.Default, [new QrIbanRule()]);
 Console.Writeline(validator.Validate("CH53 3200 0000 0000 0000 0").IsValid); // false
 ```
 
-> Note: the `QrIbanRule` also by definition blocks (!) IBAN's from any country other than Switzerland and Liechtenstein.
+> Note: the `QrIbanRule` by definition also blocks (!) IBAN's from any country other than Switzerland and Liechtenstein.
