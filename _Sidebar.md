@@ -15,7 +15,6 @@
     * Object mapping examples
       * [AutoMapper](./AutoMapper-example)
       * [Entity Framework](./Entity-Framework)
-  * [Registry](./Registry)
   * [DataAnnotations](./IbanNet.DataAnnotations)
   * [FluentValidation](./IbanNet.FluentValidation)
   * [IbanBuilder](./IbanBuilder)
