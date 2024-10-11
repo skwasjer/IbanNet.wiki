@@ -28,11 +28,6 @@ Iban iban = new IbanParser(IbanRegistry.Default).Parse("CH54 3100 0111 1111 1111
 Console.Writeline(iban.IsQrIban()); // true
 ```
 
-```csharp
-Iban iban = new IbanParser(IbanRegistry.Default).Parse("CH53 3200 0000 0000 0000 0");
-Console.Writeline(iban.IsQrIban()); // false
-```
-
 Alternatively, you can also register the rule `QrIbanRule` in the `IbanValidator`. Once the rule is added, validation will fail if the input is not a QR-IBAN.
 
 ### Example
