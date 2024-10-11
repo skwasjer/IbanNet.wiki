@@ -20,6 +20,7 @@
   * [IbanBuilder](./IbanBuilder)
   * Miscellaneous
     * [BBAN](./IbanNet.Extensions.Bban)
+    * [Regex](./Regex pattern by country)
     * [Test helpers](./Test-helpers)
     * [Supported countries](../blob/main/SupportedCountries.md)
     * [Benchmark](../blob/main/test/IbanNet.Benchmark/BenchmarkResults.md)
