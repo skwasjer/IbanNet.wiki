@@ -1,6 +1,8 @@
+## `ToRegexPattern()`
+
 To get a regex for an IBAN pattern, use the `ToRegexPattern()` extension:
 
-## Example
+### Example
 ```csharp
 foreach (var country in IbanRegistry.Default)
 {
