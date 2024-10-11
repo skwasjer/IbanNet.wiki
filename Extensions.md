@@ -17,7 +17,7 @@ A regex can be useful in non-.NET/client side code like a browser as a first lin
 
 ## QR-IBAN
 
-After parsing an IBAN into a value object of type `Iban`, use the `IsQrIban()` extension to determine whether the IBAN is a valid QR-IBAN from a Swiss or Liechtenstein account.
+After parsing an IBAN into the primitive type `Iban`, use the `IsQrIban()` extension to determine whether the IBAN is a valid QR-IBAN from a Swiss or Liechtenstein account.
 
 > A valid QR-IBAN must have a valid QR-IID, i.e. the bank number must be within the [30000, 31999] range (both ends inclusive).
 
