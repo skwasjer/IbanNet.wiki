@@ -24,8 +24,11 @@ After parsing an IBAN into the primitive type `Iban`, use the `IsQrIban()` exten
 ### Example
 
 ```csharp
-Iban iban = new IbanParser(IbanRegistry.Default).Parse("CH54 3100 0111 1111 1111 1");
-Console.Writeline(iban.IsQrIban()); // true
+var parser = new IbanParser(IbanRegistry.Default);
+Iban iban1 = parser.Parse("CH54 3100 0111 1111 1111 1");
+Iban iban2 = parser.Parse("CH53 3200 0000 0000 0000 0");
+Console.Writeline(iban1.IsQrIban()); // true
+Console.Writeline(iban2.IsQrIban()); // false
 ```
 
 Alternatively, you can also register the rule `QrIbanRule` in the `IbanValidator`. Once the rule is added, validation will fail if the input is not a QR-IBAN.
@@ -34,6 +37,7 @@ Alternatively, you can also register the rule `QrIbanRule` in the `IbanValidator
 
 ```csharp
 var validator = new IbanValidator(IbanRegistry.Default, [new QrIbanRule()]);
+Console.Writeline(validator.Validate("CH54 3100 0111 1111 1111 1").IsValid); // true
 Console.Writeline(validator.Validate("CH53 3200 0000 0000 0000 0").IsValid); // false
 ```
 
