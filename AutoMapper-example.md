@@ -1,4 +1,4 @@
-Assuming you have the following domain and a DTO type:
+Let's assume we have the following domain type and an associated DTO type. The only difference in this example is the type of the `BankAccountNumber` property, where in the domain it is encapsulated by the `Iban` type:
 
 ```csharp
 namespace AutoMapperExample.Domain;
