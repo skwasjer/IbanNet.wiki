@@ -15,4 +15,4 @@ Debug.WriteLine(iban1 != iban3); // True
 
 ## Hash code
 
-The `Iban` type implements `GetHashCode()`, and thus can be used as a key for dictionaries.
+The `Iban` type implements `GetHashCode()`, and thus can be used as a key for dictionaries and/or used with sets.
