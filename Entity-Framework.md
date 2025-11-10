@@ -5,7 +5,10 @@ The `Iban` type can be used in your domain and easily persisted in a `varchar(34
 Your entity configuration on a typical SQL database would look something like this:
 
 ```csharp
-public record Account(Iban BankAccountNumber);
+public record Account
+{
+    public Iban BankAccountNumber { get; init; }
+};
 
 public class MyDbContext : DbContext
 {
