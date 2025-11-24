@@ -5,6 +5,7 @@ To convert an `Iban` type to a string, call the `ToString(IbanNet.IbanFormats fo
 | `Electronic` (default) | `E` | NL91ABNA0417164300 |
 | `Print` | `P` | NL91 ABNA 0417 1643 00 |
 | `Obfuscated` | `O` | XXXXXXXXXXXXXXXX4300 |
+| `Hidden` | `H` | **** |
 
 ## Example
 
@@ -12,7 +13,7 @@ To convert an `Iban` type to a string, call the `ToString(IbanNet.IbanFormats fo
 IIbanParser parser = new IbanParser(new IbanValidator());
 Iban iban = parser.Parse("NL91 ABNA 0417 1643 00");
 Debug.WriteLine(iban.ToString(IbanFormat.Obfuscated));  // XXXXXXXXXXXXXXXX4300
-Debug.WriteLine(iban.ToString("O"));                    // XXXXXXXXXXXXXXXX4300
+Debug.WriteLine(iban.ToString("H"));                    // ****
 ```
 
 You can also use `string.Format` or string interpolation using the format specifier:
