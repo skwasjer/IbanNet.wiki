@@ -5,7 +5,7 @@ To convert an `Iban` type to a string, call the `ToString(IbanNet.IbanFormats fo
 | `Electronic` (default) | `E` | NL91ABNA0417164300 |
 | `Print` | `P` | NL91 ABNA 0417 1643 00 |
 | `Obfuscated` | `O` | XXXXXXXXXXXXXXXX4300 |
-| `Hidden` | `H` | **** |
+| `Hidden` | `H` (since v6.1.0) | **** |
 
 ## Example
 
