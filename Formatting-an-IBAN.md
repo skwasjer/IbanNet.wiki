@@ -27,4 +27,4 @@ Debug.WriteLine($"{iban:E}");                           // NL91ABNA0417164300
 ```
 
 
-> By convention, it is recommended to use the `Electronic` format when persisting an IBAN in a database, file or otherwise.
+> By convention, it is recommended to use the `Electronic` format when persisting an IBAN in a database, file or otherwise. This is also the default when formatting without explicitly providing a format.
