@@ -7,7 +7,9 @@ To convert an `Iban` type to a string, call the `ToString(IbanNet.IbanFormats fo
 | `Obfuscated` | `O` | XXXXXXXXXXXXXXXX4300 | Less privileged users in UI's (ie. an account page in view mode), troubleshooting/debugging (like Intellisense) |
 | `Hidden` (since v6.1.0) | `H` | **** | Log files, activity feeds, etc. |
 
-> Because the electronic format is the default format (when not specifying a format explicitly), please be careful what and how you log, especially if you log complete types and the logger supports log destructuring or the type being logged allows deconstruction. Us developers should take PII serious! See also https://learn.microsoft.com/en-us/dotnet/core/extensions/data-redaction
+> Because the electronic format is the default format (when not specifying a format explicitly), please be careful what and how you log, especially if you log complete types and the logger supports log destructuring or the type being logged allows deconstruction. Us developers should take PII serious! 
+  - Serilog: https://github.com/serilog/serilog/wiki/structured-data
+  - Microsoft: https://learn.microsoft.com/en-us/dotnet/core/extensions/data-redaction
 
 ## Example
 
