@@ -14,7 +14,7 @@ catch (IbanFormatException ex)
 }
 ```
 
-When parsing fails, an `IbanFormatException` is thrown. Use the `Error` property on the exception to check what type of error occurred.
+When parsing fails, an `IbanFormatException` is thrown. Use the `Result` property on the exception to check what type of error occurred.
 
 ## TryParse
 
