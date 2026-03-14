@@ -6,7 +6,7 @@ To get a regex for an IBAN pattern (per country), use the `ToRegexPattern()` ext
 ```csharp
 foreach (var country in IbanRegistry.Default)
 {
-    var regex = country.Iban.Pattern.ToRegexPattern();
+    string regex = country.Iban.Pattern.ToRegexPattern();
     Console.WriteLine($"{country.TwoLetterISORegionName}: {regex}");
 }
 ```
