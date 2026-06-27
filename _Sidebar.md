@@ -24,3 +24,4 @@
     * [Test helpers](./Test-helpers)
     * [Supported countries](../blob/main/SupportedCountries.md)
     * [Benchmark](../blob/main/test/IbanNet.Benchmark/BenchmarkResults.md)
+    * [Registry and minor versioning](./Registry-minor-versioning)
