@@ -48,7 +48,7 @@ Make sure to register:
 
 ```csharp
 services.AddIbanNet();
-services.AddTransient<IValidator<InputModel>, InputModelValidator>()
+services.AddTransient<IValidator<InputModel>, InputModelValidator>();
 services.AddFluentValidation();
 ```
 
