@@ -32,10 +32,8 @@ string strIban = typeConverter.ConvertToInvariantString(value);
 
 Note: this produces effectively the same result as calling `value.ToString()` itself. It depends entirely on your use case.
 
-#### Caveat
+#### Registry selection
 
-Unfortunately, most implementations that use type converters simply call [`ConvertFrom(Object)`](https://docs.microsoft.com/en-us/dotnet/api/system.componentmodel.typeconverter.convertfrom) (including the examples listed above) as opposed to [`ConvertFrom(ITypeDescriptorContext,CultureInfo,Object)`](https://docs.microsoft.com/en-us/dotnet/api/system.componentmodel.typeconverter.convertfrom). This means that an `IIbanValidator` cannot be resolved using the `IServiceProvider` provided by `ITypeDescriptorContext` since it will always return `null`. In such case, type conversion falls back to using the static `Iban.Validator` instance.
+When a conversion context provides services, `IbanTypeConverter` first looks for an `IIbanParser`, then an `IIbanRegistry`. If neither is available (as is common when a library calls `ConvertFrom(Object)` without a context), it uses `IbanRegistry.Current`.
 
-The good news is that the default behavior of IbanNet's IoC integration packages also set the static `Iban.Validator` instance and thus everything should still work (apart from exceptional use cases).
-
-> In previous versions of IbanNet, the static validator instance was used in several places by IbanNet. Since v4 its only use case is for type conversion, to be used as fallback validator when no validator instance can be resolved from an IoC container. It will have a default validator instance, but you can also set it to a custom configured validator instance.
+The DI integrations assign their configured registry to `IbanRegistry.Current` when that registry is activated, unless `preserveCurrentRegistry: true` is specified. `Current` is process-wide; use an explicitly injected `IIbanParser` when a conversion needs a specific registry without changing global state. Parsing through the type converter uses built-in parsing rules and does not apply custom `IIbanValidationRule` instances.

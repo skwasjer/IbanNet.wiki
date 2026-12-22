@@ -1,10 +1,23 @@
-An IBAN can be parsed into an `Iban` type using the `IbanParser` class:
+Use the static `Iban.Parse` and `Iban.TryParse` methods for convenient parsing:
 
 ```csharp
-IIbanParser parser = new IbanParser(IbanRegistry.Default);
+Iban iban = Iban.Parse("NL91 ABNA 0417 1643 00");
+```
+
+Static parsing uses `IbanRegistry.Current`, which defaults to `IbanRegistry.Default`. Assigning a custom registry to `Current` changes parsing process-wide; use an explicitly configured parser when a registry should apply only to a particular part of the application.
+
+```csharp
+IbanRegistry.Current = customRegistry;
+Iban iban = Iban.Parse("NL91 ABNA 0417 1643 00");
+```
+
+To select a registry without changing the process-wide value, pass it to `IbanParser`:
+
+```csharp
+IIbanParser parser = new IbanParser(customRegistry);
 try
 {
-    Iban iban = parser.Parse("NL91 ABNA 0417 1643 00");
+    Iban parsed = parser.Parse("NL91 ABNA 0417 1643 00");
 }
 catch (IbanFormatException ex)
 {
@@ -18,14 +31,20 @@ When parsing fails, an `IbanFormatException` is thrown. Use the `Result` propert
 
 ## TryParse
 
-Alternatively to parse an IBAN without throwing an exception, use `TryParse`.
+Use `TryParse` to parse without throwing an exception:
 
 ```csharp
-IIbanParser parser = new IbanParser(IbanRegistry.Default);
-bool success = parser.TryParse("NL91 ABNA 0417 1643 00", out Iban iban);
+if (Iban.TryParse("NL91 ABNA 0417 1643 00", out Iban? iban))
+{
+    // Use iban.
+}
+
+// Or use parser.TryParse(...) when selecting a registry explicitly.
 ```
+
+Parsing checks the IBAN against the selected registry and built-in rules. It does not run application-specific `IIbanValidationRule` instances; use `IIbanValidator` when custom validation is required.
 
 ## Sanitation
 
-- An IBAN value does not need to be sanitized for spaces or tabs, before attempting to parse.
+- An IBAN value does not need to be sanitized for spaces or tabs before attempting to parse.
 - An IBAN value with mixed case can parse successfully but depends on each country its own specific rules.

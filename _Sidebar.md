@@ -3,7 +3,7 @@
   * [Home](./Home)
   * [Installation](./Installation)
   * [Validating an IBAN](./Validating-an-IBAN)
-  * [Options](./Options)
+  * [Registry and validation](./Options)
   * [Dependency injection](./Dependency-injection)
   * [Iban type](./Iban-type)
     * [Parsing an IBAN](./Parsing)

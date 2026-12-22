@@ -32,7 +32,9 @@ public class TestClass
     [Fact]
     public void MyTest()
     {
-        var generator = new IbanGenerator(new IbanRegistry { /* custom providers */ });
+        IIbanRegistryProvider[] providers = { new MyCustomRegistryProvider() };
+        IIbanRegistry registry = new IbanRegistry(providers);
+        var generator = new IbanGenerator(registry);
         Iban iban = generator.Generate("NL");
     }
 }
@@ -52,7 +54,7 @@ public class MyClass
 
     public void Hello()
     {
-        Iban iban = _generator.Generate("NL")
+        Iban iban = _generator.Generate("NL");
     }
 }
 ```

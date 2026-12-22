@@ -1,20 +1,21 @@
-IbanNet is a .NET library providing functionality to validate and parse an [International Bank Account Number](https://en.wikipedia.org/wiki/International_Bank_Account_Number) also known as IBAN.
+IbanNet is a .NET library for validating and parsing [International Bank Account Numbers](https://en.wikipedia.org/wiki/International_Bank_Account_Number) (IBANs).
 
-## Example with validator
+## Validate an IBAN
 
 ```csharp
 IIbanValidator validator = new IbanValidator();
-ValidationResult validationResult = validator.Validate("NL91ABNA0417164300");
-if (validationResult.IsValid)
+ValidationResult result = validator.Validate("NL91ABNA0417164300");
+if (result.IsValid)
 {
-    // ..
+    // The IBAN is valid according to the configured registry and rules.
 }
 ```
 
-## Example parsing `Iban` type
+## Parse an `Iban`
 
 ```csharp
-Iban iban;
-IIbanParser parser = new IbanParser(new IbanValidator());
-bool success = parser.TryParse("NL91 ABNA 0417 1643 00", out iban);
+Iban iban = Iban.Parse("NL91 ABNA 0417 1643 00");
+Console.WriteLine(iban.ToString(IbanFormat.Obfuscated));
 ```
+
+Static parsing uses the process-wide `IbanRegistry.Current`, which defaults to `IbanRegistry.Default`. See [Parsing an IBAN](./Parsing) for explicit registry selection and the distinction between parsing and application-specific validation.

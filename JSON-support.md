@@ -7,21 +7,23 @@ The `Iban` type supports serialization to and from JSON. This allows the type to
 
 IbanNet comes with built-in support for `System.Text.Json` to serialize/deserialize the `Iban` type to and from JSON.
 
-> All target frameworks from .NET Standard 2.1 and .NET 6.0 and up are supported. IbanNet targetting .NET Framework 4.x and .NET Standard 2.0 does not support JSON conversion via STJ out of the box.
+> System.Text.Json conversion is supported by the .NET Standard 2.1 and .NET 10.0 IbanNet targets. The .NET Standard 2.0 and .NET Framework targets do not include this converter.
 
 ### Example
 
 ```csharp
 public record Payment(Iban BankAccountNumber, decimal Amount) { }
 
-IIbanParser parser = ..; // Dependency injection
+IIbanParser parser = ..; // Resolve from dependency injection, or construct with a registry.
 
 Payment payment1 = new Payment(parser.Parse("NL91 ABNA 0417 1643 00"), 100M);
-string json = System.Text.Json.JsonSerializer.Serialize(payment1);
+var options = new System.Text.Json.JsonSerializerOptions();
+options.Converters.Add(new IbanJsonConverter(parser));
+string json = System.Text.Json.JsonSerializer.Serialize(payment1, options);
 
 // Produces: {"BankAccountNumber":"NL91ABNA0417164300","Amount":100}
 
-Payment payment2 = System.Text.Json.JsonSerializer.Deserialize<Payment>(json);
+Payment payment2 = System.Text.Json.JsonSerializer.Deserialize<Payment>(json, options);
 bool isSame = payment2.Equals(payment1); // true
 ```
 
@@ -34,7 +36,7 @@ JSON.NET has type converter support and as such - to avoid a dependency on the N
 ```csharp
 public record Payment(Iban BankAccountNumber, decimal Amount) { }
 
-IIbanParser parser = ..; // Dependency injection
+IIbanParser parser = ..; // Used directly here; type-converter fallback behavior is described below.
 
 Payment payment1 = new Payment(parser.Parse("NL91 ABNA 0417 1643 00"), 100M);
 string json = JsonConvert.SerializeObject(payment1);
@@ -46,6 +48,6 @@ bool isSame = payment2.Equals(payment1); // true
 ```
 
 
-#### Caveat
+#### Registry selection
 
-Note that if no dependency injection is used (for both variants of JSON support), internally IbanNet will use the `Iban.Validator` instance. If you have customized the `IbanValidator` options (eg. custom rules, or different registry provider), you must also set the static validator instance to allow the JSON deserializer to pick up the specific validator instance. This is a deprecated mechanism and may be removed in the future, thus, depending on this form of JSON support may then break. Therefor it is recommended to use dependency injection instead at all times so that you do not worry about this.
+The parameterless `IbanJsonConverter` uses `IbanRegistry.Current`. To use a specific registry with System.Text.Json, configure an `IbanJsonConverter` with an `IIbanParser`, as shown above. The Newtonsoft.Json path uses the `IbanTypeConverter`; it uses an `IIbanParser` or `IIbanRegistry` from the conversion context when available, and otherwise falls back to `IbanRegistry.Current`. These conversion paths use built-in parsing rules, not application-specific validation rules.
