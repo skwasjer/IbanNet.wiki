@@ -71,5 +71,5 @@ Parsing checks the IBAN against the selected registry and built-in rules. It doe
 
 ## Sanitation
 
-- An IBAN value does not need to be sanitized for spaces or tabs before attempting to parse.
-- An IBAN value with mixed case can parse successfully but depends on each country its own specific rules.
+- Spaces and tabs are removed, and ASCII lowercase letters are converted to uppercase before validation.
+- Punctuation and line breaks are preserved during normalization and may cause parsing to fail.
