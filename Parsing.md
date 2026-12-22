@@ -15,19 +15,24 @@ To select a registry without changing the process-wide value, pass it to `IbanPa
 
 ```csharp
 IIbanParser parser = new IbanParser(customRegistry);
+Iban iban = parser.Parse("NL91 ABNA 0417 1643 00");
+```
+
+When parsing fails, `Parse` throws an `IbanFormatException`. Use the exception's `Result` property to check what type of error occurred:
+
+```csharp
 try
 {
-    Iban parsed = parser.Parse("NL91 ABNA 0417 1643 00");
+    Iban iban = parser.Parse("NL91 ABNA 0417 1643 00");
 }
 catch (IbanFormatException ex)
 {
-    if (ex.Result is InvalidCheckDigitsResult) {
+    if (ex.Result is InvalidCheckDigitsResult)
+    {
         ...
     }
 }
 ```
-
-When parsing fails, an `IbanFormatException` is thrown. Use the `Result` property on the exception to check what type of error occurred.
 
 ## TryParse
 
