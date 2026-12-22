@@ -1,6 +1,6 @@
 # Registry providers and validation rules
 
-Configure the registry and custom validation rules directly. `IbanValidatorOptions` and the related builder/configure APIs from v6.x were removed in v7.0; see [Dependency injection](./Dependency-injection) for the service-registration migration.
+Configure the registry and custom validation rules directly. `IbanValidatorOptions` and the related builder/configure APIs from v6.x were removed in v7.0; see [Migrating from v6.x](#migrating-from-v6x) for migration guidance.
 
 ## Registry
 
@@ -75,3 +75,13 @@ IbanNet also has a few built-in additional rules that are not active by default,
 - `AcceptCountryRule` accepts IBANs from specific countries and rejects all others.
 - `RejectCountryRule` rejects IBANs from specific countries and accepts all others.
 - `QrIbanRule` verifies that IBANs are valid (Swiss) QR IBANs.
+
+## Migrating from v6.x
+
+`IbanValidatorOptions` and the options-based `IbanValidator` constructor were removed in v7.0. Instead of storing the registry and custom rules in an options object, pass them directly to the validator:
+
+```csharp
+IIbanValidator validator = new IbanValidator(registry, new[] { new MyCustomRule() });
+```
+
+For dependency injection, replace `UseRegistryProvider(...)` with `IIbanRegistryProvider` registrations and `WithRule(...)` with `IIbanValidationRule` registrations. Replace `UseRegistry(registry)` with a direct `IIbanRegistry` registration; do not combine it with provider registrations. See the [Microsoft DI](./Dependency-injection-Microsoft) or [Autofac](./Dependency-injection-Autofac) migration guidance.
