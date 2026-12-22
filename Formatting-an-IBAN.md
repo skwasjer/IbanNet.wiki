@@ -25,6 +25,8 @@ Debug.WriteLine(string.Format("{0:P}", iban));          // NL91 ABNA 0417 1643 0
 Debug.WriteLine($"{iban:E}");                           // NL91ABNA0417164300
 ```
 
+All `Iban.ToString` overloads that accept a format throw an `IbanFormatException` (`FormatException`) when the specified format is invalid.
+
 ## Personally Identifiable Information (PII)
 
 Because the electronic format is the default format (when not specifying a format explicitly), please be careful what and how you log, especially if you log complete types and the logger supports log destructuring or the type being logged allows deconstruction. Us developers should take PII serious! 
