@@ -5,7 +5,7 @@
   * [Validating an IBAN](./Validating-an-IBAN)
   * [Registry and validation](./Options)
   * [Dependency injection](./Dependency-injection)
-    * [Microsoft.Extensions.DependencyInjection](./Dependency-injection-Microsoft)
+    * [Microsoft DI](./Dependency-injection-Microsoft)
     * [Autofac](./Dependency-injection-Autofac)
   * [Iban type](./Iban-type)
     * [Parsing an IBAN](./Parsing)
