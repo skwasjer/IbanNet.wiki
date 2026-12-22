@@ -11,6 +11,26 @@ IbanRegistry.Current = customRegistry;
 Iban iban = Iban.Parse("NL91 ABNA 0417 1643 00");
 ```
 
+## Character-span parsing
+
+On the `net10.0` target, `Iban` implements `ISpanParsable<Iban>`, which lets generic code parse directly from a character span:
+
+```csharp
+static T Parse<T>(ReadOnlySpan<char> value) where T : ISpanParsable<T>
+    => T.Parse(value, provider: null);
+
+Iban iban = Parse<Iban>("NL91 ABNA 0417 1643 00".AsSpan());
+```
+
+The format provider is ignored, and this static interface path uses `IbanRegistry.Current`. To parse a span with an explicitly selected registry, use `IIbanSpanParser`:
+
+```csharp
+IIbanSpanParser spanParser = new IbanParser(customRegistry);
+Iban iban = spanParser.Parse("NL91 ABNA 0417 1643 00".AsSpan());
+```
+
+`IIbanSpanParser` is available on the .NET 10 and .NET Standard 2.1 assets and is also registered by both DI integrations on those assets.
+
 To select a registry without changing the process-wide value, pass it to `IbanParser`:
 
 ```csharp

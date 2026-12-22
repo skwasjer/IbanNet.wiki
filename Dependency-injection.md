@@ -1,4 +1,4 @@
-IbanNet provides integrations for Microsoft.Extensions.DependencyInjection and Autofac. Both register the validator, parser, registry, and generator as singletons.
+IbanNet provides integrations for Microsoft.Extensions.DependencyInjection and Autofac. Both register the validator, parser, registry, and generator as singletons. On the `net10.0` and `netstandard2.1` package assets, they also register `IIbanSpanParser` as the same singleton as `IIbanParser`.
 
 | Container | NuGet package | Registration |
 | --- | --- | --- |
