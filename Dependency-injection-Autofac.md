@@ -33,7 +33,9 @@ Built-in validation rules run first, followed by custom rules in registration or
 
 A directly registered `IIbanRegistry` is an alternative to provider registrations. Do not register both, or register multiple direct registries; conflicts throw an `InvalidOperationException` when the registry is activated.
 
-Autofac supports direct registries registered either before or after `RegisterIbanNet()`; its activation hook validates the configuration.[^current-registry]
+Autofac supports direct registries registered either before or after `RegisterIbanNet()`; its activation hook validates the configuration.
+
+> **Note:** When the configured registry is activated, it is assigned to `IbanRegistry.Current` by default. Pass `preserveCurrentRegistry: true` to `RegisterIbanNet()` to leave the existing value unchanged. `Current` is process-wide; prefer injected parsers or registries for per-request or multi-tenant use.
 
 ## Migrating from v6.x
 
@@ -44,5 +46,3 @@ container.RegisterIbanNet();
 container.RegisterType<MyCustomRegistryProvider>().As<IIbanRegistryProvider>();
 container.RegisterType<MyCustomRule>().As<IIbanValidationRule>();
 ```
-
-[^current-registry]: When the configured registry is activated, it is assigned to `IbanRegistry.Current` by default. Pass `preserveCurrentRegistry: true` to `RegisterIbanNet()` to leave the existing value unchanged. `Current` is process-wide; prefer injected parsers or registries for per-request or multi-tenant use.

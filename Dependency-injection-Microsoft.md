@@ -40,7 +40,9 @@ services.AddSingleton<IIbanRegistry, MyCustomRegistry>();
 services.AddIbanNet();
 ```
 
-A direct registry registered after `AddIbanNet()` becomes the last Microsoft DI registration and can override the active registry without conflict validation or current-registry synchronization.[^current-registry]
+A direct registry registered after `AddIbanNet()` becomes the last Microsoft DI registration and can override the active registry without conflict validation or current-registry synchronization.
+
+> **Note:** When the configured registry is activated, it is assigned to `IbanRegistry.Current` by default. Pass `preserveCurrentRegistry: true` to `AddIbanNet()` to leave the existing value unchanged. `Current` is process-wide; prefer injected parsers or registries for per-request or multi-tenant use.
 
 ## Migrating from v6.x
 
@@ -51,5 +53,3 @@ services.AddIbanNet();
 services.AddSingleton<IIbanRegistryProvider, MyCustomRegistryProvider>();
 services.AddSingleton<IIbanValidationRule, MyCustomRule>();
 ```
-
-[^current-registry]: When the configured registry is activated, it is assigned to `IbanRegistry.Current` by default. Pass `preserveCurrentRegistry: true` to `AddIbanNet()` to leave the existing value unchanged. `Current` is process-wide; prefer injected parsers or registries for per-request or multi-tenant use.
