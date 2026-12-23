@@ -2,7 +2,7 @@
 
 Install [`IbanNet.DependencyInjection.ServiceProvider`](https://www.nuget.org/packages/IbanNet.DependencyInjection.ServiceProvider/).
 
-Call `AddIbanNet()` to register `IIbanValidator`, `IIbanParser`, `IIbanRegistry`, and `IIbanGenerator` as singletons. On the `net10.0` and `netstandard2.1` assets, `IIbanSpanParser` is also registered as the same singleton as `IIbanParser`. See the [dependency-injection overview](./Dependency-injection) for shared behavior and the Autofac guide.
+Call `AddIbanNet()` to register `IIbanValidator`, `IIbanParser`, `IIbanRegistry`, and `IIbanGenerator` as singletons. See the [dependency-injection overview](./Dependency-injection) for shared behavior and the Autofac guide.
 
 ## Registry providers
 
