@@ -9,6 +9,8 @@ IbanNet comes with built-in support for `System.Text.Json` to serialize/deserial
 
 > System.Text.Json conversion is supported by the .NET Standard 2.1 and .NET 10.0 IbanNet targets. The .NET Standard 2.0 and .NET Framework targets do not include this converter.
 
+When deserializing, JSON `null` maps to `null`. Empty or whitespace-only strings are rejected with a `JsonException`, as are nonblank strings that are not valid IBANs. Exception messages describe the invalid value without including the supplied string.
+
 ### Example
 
 ```csharp
